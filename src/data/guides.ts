@@ -504,27 +504,27 @@ GUIDES.push(
 	},
 	{
 		slug: 'buyer-agent-new-construction',
-		metaDescription: "Do you need your own agent to buy new construction in Austin? What a buyer's agent does at the builder, and why it starts on your first visit.",
-		title: 'Do You Need an Agent to Buy New Construction?',
-		subtitle: 'The builder pays the fee. Here is what you get for it.',
-		shortAnswer: 'You do not need one, and going without does not lower your price, because the builder pays the buyer agent fee out of a marketing budget rather than adding it to your sales price. What you give up is someone on your side during the negotiation, the inspection and the orientation walkthrough. Most builders also require your agent to be registered on your first visit, so the decision is usually made before you realise you are making it.',
+		metaDescription: 'Do you need a realtor to buy new construction in Texas? Who the sales rep works for, who pays your agent, and why your first visit decides it.',
+		title: 'Do You Need a Realtor for New Construction in Texas?',
+		subtitle: 'The builder usually pays the fee. Here is what you get for it, and when it is too late to ask.',
+		shortAnswer: 'No Texas law requires a realtor to buy a new construction home, and going without one does not lower your price, because in most cases the builder pays the buyer agent fee from its marketing budget. What you give up is someone on your side for the negotiation, the lender comparison, the inspection and the walkthrough. Most builders also require your agent to be registered on your first visit, so the choice is often made before you know you are making it.',
 		sections: [
 			{
-				heading: 'Going alone does not get you a discount',
+				heading: 'Do you save money by skipping the realtor?',
 				body: [
-					'This is the most common misunderstanding about new construction, and builders do nothing to correct it. The buyer agent fee comes out of the builder\'s marketing budget. It is not added to your price, and it is not subtracted when you arrive unrepresented.',
+					'No. This is the most common misunderstanding about new construction, and builders do nothing to correct it. The buyer agent fee comes out of the builder\'s marketing budget. It is not added to your price, and it is not subtracted when you arrive unrepresented.',
 					'So the choice is not "pay for an agent or save the money". It is "use the representation the builder is already paying for, or decline it".',
 				],
 			},
 			{
-				heading: 'Whose side the sales office is on',
+				heading: 'Who does the builder\'s sales rep work for?',
 				body: [
 					'The agent in the model home works for the builder. They can be genuinely helpful and knowledgeable, and they still represent the other side of your transaction.',
 					'Everything you tell them about your budget, your timeline, your rate approval and how much your family loves the house is information in the hands of the party you are negotiating against. That is not a criticism of them. It is their job.',
 				],
 			},
 			{
-				heading: 'What the work actually is',
+				heading: 'What does a realtor actually do on a new build?',
 				body: [],
 				list: [
 					'Knowing which homes have been standing longest and what the builder has already reduced, which changes what is realistic to ask for.',
@@ -536,10 +536,45 @@ GUIDES.push(
 				],
 			},
 			{
-				heading: 'The registration rule decides this for most people',
+				heading: 'Why does your first visit to the builder matter so much?',
 				body: [
 					'Most Austin builders require your agent to be registered on your first visit to the sales office. If you tour alone and sign the guest book, many builders will not pay a buyer agent commission on that community afterwards, and some treat it as permanent.',
-					'That means the decision is usually made on a Saturday morning by someone who did not know they were making it. It costs nothing to text an agent the builder and community name before you go.',
+					'That means the decision is usually made on a Saturday morning by someone who did not know they were making it. Online registration can count too. At some builders, filling in a "schedule a tour" form with your name registers you the same way a guest card does.',
+					'It costs nothing to text an agent the builder and community name before you go.',
+				],
+			},
+			{
+				heading: 'Who pays your agent on new construction in Texas?',
+				body: [
+					'In most cases the builder does. Builders budget for buyer agent fees the same way they budget for model homes and signs.',
+					'It is not automatic, so it should be on paper twice. Texas buyers sign a written buyer representation agreement before touring homes with an agent, and that agreement states what the agent is paid and who pays it. The builder states what it offers in its own agent registration terms. Ask to see both before your first visit.',
+					'If the two numbers ever differ, you want to know that before you fall in love with a floor plan, not at the contract table.',
+				],
+			},
+			{
+				heading: 'When is going straight to the builder fine?',
+				body: [
+					'Sometimes it is. I would rather tell you that than pretend every buyer needs me.',
+				],
+				list: [
+					'You have bought from this builder before and you know how its process, its lender and its walkthroughs work.',
+					'You are comfortable asking for the current incentives in writing, with the deadline and the required lender, and comparing them against an outside loan estimate yourself.',
+					'You will hire your own inspector at the pre-drywall and final stages, and you will have a real estate attorney read the paperwork before you sign.',
+					'You already registered with the builder on your own and it will not recognize an agent now. In that case the practical question is what you can still do, not whether to hire someone.',
+				],
+			},
+			{
+				heading: 'What should you do before you tour a model home?',
+				body: [
+					'Five minutes of preparation protects most of what an agent would do for you later.',
+				],
+				list: [
+					'Text your agent the builder and the community name before you go, and before you fill in any online form.',
+					'Ask the sales office for the current incentives in writing: the amount, the deadline, and which lender or title company it is tied to.',
+					'Ask for the tax sheet for the exact phase you are looking at. A MUD or PID can change your monthly payment more than the rate does. You can confirm the rate with the county appraisal district.',
+					'Get one loan estimate from an outside lender so you have something to compare the builder\'s lender against.',
+					'Plan on independent inspections. A new home still gets inspected.',
+					'Do not share your maximum budget or how soon you must move. The sales rep will use both.',
 				],
 			},
 			{
@@ -552,6 +587,10 @@ GUIDES.push(
 		],
 		faqs: [
 			{
+				question: 'Do I need a realtor to buy a new construction home in Texas?',
+				answer: 'No. Texas does not require one, and a builder will sell to you directly. But the builder does not lower the price for an unrepresented buyer, so you pay the same and negotiate alone against a sales team that does this every day. If you want an agent, bring them into it before your first visit, because most builders only recognize an agent who was registered at that first visit.',
+			},
+			{
 				question: 'Do I save money buying new construction without a realtor?',
 				answer: 'No. The builder does not reduce the price for an unrepresented buyer, because the buyer agent fee comes from a marketing budget rather than from your sales price. You pay the same and receive less. If you would rather not use an agent that is a legitimate choice, but it should be made knowing that the savings are not real.',
 			},
@@ -560,15 +599,31 @@ GUIDES.push(
 				answer: 'On new construction, most builders do, and it is typically paid from their marketing budget. It is not universal and it is not guaranteed, so it should be disclosed to you in writing before you tour. The part that catches people out is registration: most builders require your agent to be present or registered on your very first visit.',
 			},
 			{
+				question: 'Does the builder\'s sales rep represent me?',
+				answer: 'No. The person in the model home works for the builder and represents the builder in your purchase. They can be friendly and useful, and many are. But their job is to sell the builder\'s homes on the builder\'s terms, so what you tell them about your budget and timeline goes to the other side of the table.',
+			},
+			{
+				question: 'Can I add a realtor after I already visited the builder?',
+				answer: 'Sometimes, but do not count on it. Many builders will not pay a buyer agent who was not registered on your first visit, and some apply that to the whole community for good. Ask the sales office how they have you recorded and whether they will recognize an agent now. A different community, even by the same builder, is usually a fresh start.',
+			},
+			{
 				question: 'Can I use my own agent at any Austin builder?',
 				answer: 'At almost all of them, provided your agent is registered on your first visit. That registration requirement is nearly universal in this market and is enforced literally, so the practical answer is yes if you plan ahead and frequently no if you toured alone first. Text your agent the builder and community name before you go.',
 			},
+			{
+				question: 'Should I still get an inspection on a brand-new home?',
+				answer: 'Yes. Code inspections check code at certain stages. They are not a buyer\'s inspection. An independent inspector works for you and looks at the house before the drywall goes up and again before closing, and many buyers add one more before the builder\'s first-year warranty period ends. Put what they find in writing to the builder.',
+			},
 		],
 		related: [
+			{ label: 'Is a buyer\'s agent free on new construction in Austin?', href: '/guides/is-a-buyers-agent-free-on-new-construction/' },
+			{ label: 'Before your first builder visit: a checklist', href: '/guides/before-your-first-builder-visit/' },
 			{ label: 'You visited a builder without an agent. Now what?', href: '/guides/registered-with-builder-already/' },
 			{ label: 'How to negotiate with an Austin builder', href: '/guides/how-to-negotiate-with-an-austin-builder/' },
+			{ label: 'Do you need an inspection on a new construction home?', href: '/guides/new-construction-inspection-austin/' },
+			{ label: 'Builder lender or your own?', href: '/guides/builder-financing-vs-outside-lender/' },
 		],
-		contentUpdated: '2026-09-23',
+		contentUpdated: '2026-12-09',
 	},
 );
 
