@@ -18,7 +18,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** The date the whole sheet was last reviewed. Shown on every incentives page. */
-export const OFFERS_AS_OF = '2026-11-20';
+export const OFFERS_AS_OF = '2026-12-09';
 
 export interface CurrentOffer {
 	/** Must match a slug in BUILDERS. */
@@ -39,7 +39,7 @@ export interface CurrentOffer {
 }
 
 /**
- * Sourced 2026-09-23 and refreshed 2026-10-04, 2026-10-14 and 2026-11-20 from builder emails sent directly to
+ * Sourced 2026-09-23 and refreshed 2026-10-04, 2026-10-14, 2026-11-20 and 2026-12-09 from builder emails sent directly to
  * William's agent address. Only buyer-facing terms are recorded. A rate is only published when the builder
  * gave its APR in writing.
  *
@@ -52,18 +52,25 @@ export interface CurrentOffer {
 const ALL_OFFERS: CurrentOffer[] = [
 	{
 		builderSlug: 'lennar',
-		headline: '$8,000 to $10,000 in flex cash, plus closing-cost help and an owner\'s title policy, depending on the community.',
-		detail: 'Lennar\'s Austin consultants quoted flex cash usable toward closing costs or a price reduction, 3.5 percent toward closing costs on some homes, appliances or blinds and a garage door opener included, and a $100 earnest money deposit on select homes. Lennar states its incentives are tied to using Lennar Mortgage and are subject to change, and the terms differ by community. Ask me which homes qualify and what applies to a specific one.',
-		source: 'Emails from two Lennar Austin new home consultants, 11/13 and 11/19/2026',
-		verifiedOn: '2026-11-19',
+		headline: '4 percent toward closing costs, an owner\'s title policy and a washer, dryer and refrigerator on Lennar inventory homes.',
+		detail: 'A Lennar Austin new home consultant\'s 12/4 inventory email also lists flex cash in select communities, usable toward closing costs or a price reduction. Lennar says its incentives are subject to change and may require its designated lender or closing agent, and the terms differ by community. Ask me which homes qualify and what applies to a specific one.',
+		source: 'Email from a Lennar Austin new home consultant, 12/4/2026',
+		verifiedOn: '2026-12-04',
 	},
 	{
 		builderSlug: 'pulte-homes',
 		headline: 'Hometown Heroes: up to $2,000 toward options or closing costs for teachers, nurses, EMS, police, firefighters and military.',
-		detail: 'On purchase agreements accepted in Pulte\'s Austin-area communities through 12/31/2026. Pulte lists active teachers, nurses, EMS, police, firefighters, veterans and active duty or retired military as eligible. One discount per home, not combined with other promotions, and unused credit cannot reduce the price. Pulte has also announced Black Friday pricing without published terms: ask me for the number on a specific home.',
+		detail: 'On purchase agreements accepted in Pulte\'s Austin-area communities through 12/31/2026. Pulte lists active teachers, nurses, EMS, police, firefighters, veterans and active duty or retired military as eligible. One discount per home, not combined with other promotions, and unused credit cannot reduce the price.',
 		source: 'Pulte Homes Austin email, 11/11/2026',
 		verifiedOn: '2026-11-11',
 		endsOn: '2026-12-31',
+	},
+	{
+		builderSlug: 'toll-brothers',
+		headline: '5.99 percent (6.28 percent APR) rate with a no-cost extended rate lock, with as little as 10 percent down.',
+		detail: 'Through Toll Brothers Mortgage Company, for new buyers who sign on a select home on or after 12/4/2026 and close by 8/13/2027. The rate stays the same from the day you lock through closing. Toll\'s example assumes a $500,000 loan and a 740 credit score; loan amounts from $250,000 to $855,400, primary residences only, FHA and VA loans are not eligible, limited availability, and it cannot be combined with other offers.',
+		source: 'Toll Brothers email, 12/7/2026',
+		verifiedOn: '2026-12-07',
 	},
 	{
 		builderSlug: 'toll-brothers',
@@ -75,80 +82,71 @@ const ALL_OFFERS: CurrentOffer[] = [
 	},
 	{
 		builderSlug: 'toll-brothers',
-		headline: 'National Kitchen & Bath Event: savings on design finishes for deposits from 11/7 to 11/22/2026.',
-		detail: 'On build-to-order, design-ready and quick move-in homes in participating communities. Toll does not publish a dollar amount; savings vary by community and home site, and the event cannot be combined with other offers.',
-		source: 'Toll Brothers email, 11/19/2026',
-		verifiedOn: '2026-11-19',
-		endsOn: '2026-11-22',
+		headline: 'Jumbo 5/1 ARM with a 2/1 buydown: 4.625 percent in year one, 5.625 percent in year two, 6.625 percent in years 3 to 5 (7.33 percent APR).',
+		detail: 'For loans from $650,000 to $2,000,000 on select quick move-in homes, signed 12/3/2026 to 1/29/2027 and closed by 3/1/2027, through Toll Brothers Mortgage Company. Toll\'s example assumes a 740 credit score and 20 percent down; the rate adjusts every year after year five, up to a maximum of 11.625 percent. An ARM is not the right product for everyone, so ask me to price it against a fixed rate.',
+		source: 'Toll Brothers email, 12/5/2026',
+		verifiedOn: '2026-12-05',
+		endsOn: '2027-01-29',
 	},
 	{
 		builderSlug: 'toll-brothers',
-		headline: 'Jumbo 5/1 ARM with a 2/1 buydown: 4.625 percent in year one, 5.625 percent in year two, 6.625 percent in years 3 to 5 (7.33 percent APR).',
-		detail: 'For loans from $650,000 to $2,000,000 on select quick move-in homes, signed 11/1 to 11/30/2026 and closed by 1/29/2027, through Toll Brothers Mortgage Company. Toll\'s example assumes a 740 credit score and 20 percent down; the rate adjusts every year after year five, up to a maximum of 11.625 percent. An ARM is not the right product for everyone, so ask me to price it against a fixed rate.',
-		source: 'Toll Brothers email, 11/14/2026',
-		verifiedOn: '2026-11-14',
-		endsOn: '2026-11-30',
+		headline: 'Year-End Savings Event: savings in participating communities for deposits from 12/5/2026 to 1/3/2027.',
+		detail: 'Toll does not publish a dollar amount. Offers vary by community and home site, not every home or option is included, and the event is not valid with any other offer. Ask me what it is worth on a specific home.',
+		source: 'Toll Brothers emails, 12/4 and 12/8/2026',
+		verifiedOn: '2026-12-08',
+		endsOn: '2027-01-03',
 	},
 	{
 		builderSlug: 'perry-homes',
 		headline: 'Flex cash on Perry inventory homes, usable to buy down the rate, lower the price or pay closing costs.',
 		detail: 'The amount is set home by home on Perry\'s current inventory sheet, and Perry is pushing to close homes before the end of 2026. Ask me for the flex cash on a specific home.',
-		source: 'Email from a Perry Homes Austin sales counselor, 11/14/2026',
-		verifiedOn: '2026-11-14',
-	},
-	{
-		builderSlug: 'highland-homes',
-		headline: 'Up to $15,000 toward closing costs plus a 4.99 percent first-year rate (5.99 percent in years 2 to 30, 6.032 percent APR) on select inventory homes.',
-		detail: 'Contracts from 11/5 to 11/29/2026 that close by 12/29/2026. Conventional 30-year fixed only, through Highland HomeLoans, and you must apply with them within 5 days of the contract. Highland\'s rate example assumes a 740 or higher credit score and 20 percent down. Funds are limited and the offer cannot be combined with other offers. Highland featured 6 Creeks in Kyle and Lariat.',
-		source: 'Highland Homes emails, 11/11 and 11/16/2026',
-		verifiedOn: '2026-11-16',
-		endsOn: '2026-11-29',
+		source: 'Emails from Perry Homes Austin sales counselors, 11/14 and 11/21/2026',
+		verifiedOn: '2026-11-21',
 	},
 	{
 		builderSlug: 'dr-horton',
-		headline: 'Lower prices on select homes, up to $10,000 toward closing costs, and a 4.99 percent (6.031 percent APR) FHA 30-year fixed rate with DHI Mortgage.',
-		detail: 'Contracts from 11/16 to 11/30/2026 that close by 12/31/2026, first come, first served. To get the advertised rate the buyer must pay a 3.5 percent discount point, which the builder\'s incentive can cover; VA and USDA versions are also offered. The closing cost help requires DHI Mortgage, varies by community, cannot be combined with other offers and cannot be used to cut the price. Primary residences only, and buyers who already registered with D.R. Horton may not qualify.',
-		source: 'D.R. Horton Austin email, 11/16/2026',
-		verifiedOn: '2026-11-16',
-		endsOn: '2026-11-30',
+		headline: 'New lower pricing on select homes, up to $10,000 toward closing costs with DHI Mortgage, and 2 or 3 move-in items such as a washer and dryer, refrigerator, blinds or a garage door opener.',
+		detail: 'D.R. Horton\'s At Home for the Holidays event covers select Austin-area homes that go under contract 12/1 to 12/31/2026 and close by 2/28/2027, first come, first served. The closing cost help requires DHI Mortgage, cannot be combined with other D.R. Horton offers and cannot be used to cut the price. Which move-in items you get depends on a card drawn at contract. Buyers who already registered with D.R. Horton do not qualify, and your agent must be with you on the first visit.',
+		source: 'D.R. Horton Austin email, 12/9/2026',
+		verifiedOn: '2026-12-09',
+		endsOn: '2026-12-31',
 	},
 	{
 		builderSlug: 'meritage-homes',
-		headline: '4.25 percent (6.2 percent APR) 5/1 ARM, fixed for five years, plus up to $10,000 in closing costs on select quick move-in homes.',
-		detail: 'Meritage extended its sales event in Austin to full-price contracts accepted 11/5 to 11/30/2026 that close by 12/31/2026. Requires an FHA, VA or conforming loan through MTH Mortgage and Carefree Title; the closing cost credit cannot exceed 3 percent of the base price, and it cannot be combined with other promotions. An ARM is not the right product for everyone, so ask me to price it against a fixed rate.',
-		source: 'Meritage Homes email, 11/17/2026',
-		verifiedOn: '2026-11-17',
-		endsOn: '2026-11-30',
+		headline: '4.99 percent (5.752 percent APR) 30-year fixed rate and savings of up to $100,000 on select quick move-in homes.',
+		detail: 'For contracts accepted 12/1 to 12/15/2026 that close by 12/31/2026 in Meritage\'s Austin-area communities. The rate requires a 30-year conforming, VA or FHA owner-occupied loan through MTH Mortgage and closing with Carefree Title; Meritage\'s example assumes a $400,000 home, a 640 credit score and a 90 percent loan-to-value, and the rate is as of 12/1/2026. The savings are a discounted sale price that varies by home, and the promotion cannot be combined with any other.',
+		source: 'Meritage Homes email, 12/9/2026',
+		verifiedOn: '2026-12-09',
+		endsOn: '2026-12-15',
 	},
 	{
 		builderSlug: 'coventry-homes',
-		headline: 'Black Friday savings on select move-in ready homes, from $10,000 to $105,000 depending on the home.',
-		detail: 'For contracts dated 11/2 to 11/30/2026 on select inventory homes in the Austin area. Coventry does not say how much of the savings is a price cut versus a credit, and the offer may not combine with other promotions. Ask me what the savings are on a specific home.',
-		source: 'Coventry Homes email, 11/19/2026',
-		verifiedOn: '2026-11-19',
-		endsOn: '2026-11-30',
+		headline: 'Savings of $10,000 to $89,000 on select quick move-in homes in Liberty Hill and Jarrell.',
+		detail: 'Coventry\'s 12/4 newsletter lists the savings home by home at Lariat and Santa Rita Ranch in Liberty Hill and Eastern Wells in Jarrell, and says its remaining homes at Carneros Ranch and Palmera Ridge in Leander are winding down. Coventry does not say whether a saving is a price cut or a credit, and offers can change without notice. Ask me what the savings are on a specific home.',
+		source: 'Coventry Homes email, 12/4/2026',
+		verifiedOn: '2026-12-04',
 	},
 	{
 		builderSlug: 'brohn-homes',
-		headline: 'Price cuts of up to $41,000 on select homes, plus 6 percent flex cash usable for a 4.5 percent (6.480 percent APR) FHA 5/1 ARM.',
-		detail: 'The flex cash can buy down the rate when you finance with Brohn\'s preferred lender, CMG Financial, and Brohn\'s "hot homes" get an extra 3 percent flex cash toward closing costs. Brohn quoted the rate as of 10/1/2026, and it may change at lock. The 4.5 percent rate is an adjustable-rate loan fixed for five years: ask me to price it against a fixed rate before you decide.',
-		source: 'Brohn Homes Austin email, 11/19/2026',
-		verifiedOn: '2026-11-19',
+		headline: '6 percent flex cash on qualifying homes, usable for a 4.5 percent (6.480 percent APR) FHA 5/1 ARM, plus 3 percent more on "hot homes".',
+		detail: 'The flex cash can buy down the rate when you finance with Brohn\'s preferred lender, CMG Financial, and the extra 3 percent on hot homes can go toward eligible closing costs. Brohn quoted the rate as of 10/1/2026, and it may change or not be available at lock. The 4.5 percent rate is an adjustable-rate loan fixed for five years: ask me to price it against a fixed rate before you decide.',
+		source: 'Brohn Homes Austin email, 12/3/2026',
+		verifiedOn: '2026-12-03',
 	},
 	{
 		builderSlug: 'gfo-home',
-		headline: '5.49 percent (6.949 percent APR) 7/6 ARM, fixed for the first seven years, on eligible quick move-in homes.',
-		detail: 'Contracts accepted 11/5 to 11/30/2026 on eligible inventory homes that close by 12/30/2026, financing through a GFO preferred lender and using Capital Title. GFO\'s example assumes a 780 credit score and 10 percent down; after year seven the rate can adjust every six months. Not all homes qualify. An ARM is not the right product for everyone, so ask me to price it against a fixed rate.',
-		source: 'GFO Home email, 11/18/2026',
-		verifiedOn: '2026-11-18',
-		endsOn: '2026-11-30',
+		headline: 'THE ONE Sale: savings of up to $30,000 on select quick move-in homes.',
+		detail: 'For accepted contracts dated 12/1 to 12/13/2026 on select inventory homes that close by 12/30/2026, closing with Capital Title and using a GFO preferred lender. Savings vary by home and not every home is included. GFO also advertises a 7/6 ARM rate with this sale but did not print its APR this time, so ask me for the full rate terms.',
+		source: 'GFO Home emails, 12/6 and 12/9/2026',
+		verifiedOn: '2026-12-09',
+		endsOn: '2026-12-13',
 	},
 	{
 		builderSlug: 'taylor-morrison',
-		headline: 'Price cuts on select ready-now homes, such as an Eagle plan reduced $35,000 to $294,990 on Taylor Morrison\'s 11/19 list.',
-		detail: 'Taylor Morrison sends a weekly list of available Austin homes with the reductions marked, and it has also announced early Black Friday offers without published terms. Prices change week to week, so ask me for the current list and what applies to a specific home.',
-		source: 'Taylor Morrison Austin weekly available-homes email, 11/19/2026',
-		verifiedOn: '2026-11-19',
+		headline: 'Price cuts on select ready-now homes, such as a Concho 2 plan at Lisso in Pflugerville reduced $70,000 to $449,360 on Taylor Morrison\'s 12/3 list.',
+		detail: 'Taylor Morrison sends a weekly list of available Austin homes with the reductions marked. Prices change week to week and homes are subject to prior sale, so ask me for the current list and what applies to a specific home.',
+		source: 'Taylor Morrison Austin weekly available-homes email, 12/3/2026',
+		verifiedOn: '2026-12-03',
 	},
 ];
 
