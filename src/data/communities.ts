@@ -443,7 +443,7 @@ export const COMMUNITIES: Community[] = [
 		// Note: video KppGZlhJAdw covers the same community (Parkside on the River) and is a duplicate — use uHLNChqMwtg as primary
 		slug: 'parkside-on-the-river',
 		name: 'Parkside on the River',
-		builder: 'Taylor Morrison',
+		builder: 'Perry Homes, Highland Homes, Coventry Homes, Chesmar Homes, Westin Homes, DRB Homes, Taylor Morrison',
 		city: 'Georgetown',
 		cityUrl: '/neighborhoods/round-rock/',
 		priceFrom: 463990,
@@ -455,28 +455,28 @@ export const COMMUNITIES: Community[] = [
 		bathsMin: 2,
 		bathsMax: 4,
 		garage: '2–3 car',
-		schoolDistrict: 'Liberty Hill ISD',
+		schoolDistrict: 'Georgetown ISD or Leander ISD, by section',
 		amenities: ['Resort-style pool', 'Amenity center', 'Trails', 'Parks', 'River access'],
 		homeTypes: ['Single family'],
 		heroImage: 'https://i.ytimg.com/vi/uHLNChqMwtg/maxresdefault.jpg',
 		youtubeId: 'uHLNChqMwtg',
-		tagline: 'Georgetown\'s most scenic Taylor Morrison community — river setting, Hill Country feel.',
+		tagline: 'Georgetown\'s river-setting master plan, with several builders and a Hill Country feel.',
 		summary:
-			'Parkside on the River is Taylor Morrison\'s showcase Georgetown community, positioned along the San Gabriel River with a Hill Country character that sets it apart from the flat suburban subdivisions nearby. Liberty Hill ISD zoning is a significant draw — Liberty Hill has been one of the fastest-improving districts in the region. Taylor Morrison brings polished finishes and a design center experience that\'s a step above many production builders at this price. Georgetown itself is a sweet spot right now: lower land costs than Leander, strong job growth from the semiconductor corridor, and a historic downtown square that gives it genuine character.',
+			'Parkside on the River is a master-planned Georgetown community along the San Gabriel River, with a Hill Country character that sets it apart from the flat suburban subdivisions nearby. Several builders sell here on different lot widths, so ask which builder and which lot a quoted price belongs to. The builders print Georgetown ISD for some sections and Leander ISD for others, so confirm the district for the exact lot. Georgetown itself is a sweet spot right now: lower land costs than Leander, strong job growth from the semiconductor corridor, and a historic downtown square that gives it genuine character.',
 		highlights: [
 			'River setting and Hill Country topography — rare in Georgetown new construction',
-			'Liberty Hill ISD — fast-rising district with strong school quality',
-			'Taylor Morrison design center finishes are above average for the price',
+			'Several builders and lot widths to compare inside one community',
+			'Georgetown ISD or Leander ISD depending on the section, as the builders print it',
 			'Georgetown\'s semiconductor corridor (Samsung Taylor) within 20 minutes',
 			'Historic downtown Georgetown within 10 minutes',
 		],
 		watchOuts: [
 			'30–40 miles to central Austin — not a downtown commute play',
 			'Confirm MUD tax rate and year-2 property tax total before signing',
-			'Liberty Hill ISD is fast-growing — school capacity can be strained',
+			'Builders print different school districts for different sections. Confirm the district for the exact lot',
 			'Some homesites lack river views despite the community\'s name — ask for a site map',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 	{
 		// TODO: confirm current numbers — Morningstar is an active community with shifting pricing
@@ -522,7 +522,7 @@ export const COMMUNITIES: Community[] = [
 		// TODO: confirm current numbers — Wolf Ranch has multiple sections with varying pricing
 		slug: 'wolf-ranch',
 		name: 'Wolf Ranch',
-		builder: 'Westin Homes, Perry Homes',
+		builder: 'Pulte Homes, Coventry Homes, Highland Homes, Perry Homes, David Weekley Homes, Westin Homes',
 		city: 'Georgetown',
 		cityUrl: '/neighborhoods/round-rock/',
 		priceFrom: 649793,
@@ -539,12 +539,12 @@ export const COMMUNITIES: Community[] = [
 		homeTypes: ['Single family'],
 		heroImage: 'https://i.ytimg.com/vi/VnnutCgRpng/maxresdefault.jpg',
 		youtubeId: 'VnnutCgRpng',
-		tagline: 'Georgetown\'s trail-focused master-plan — 13 miles of trails, two builders.',
+		tagline: 'Georgetown\'s trail-focused master plan, with 13 miles of trails and several builders.',
 		summary:
-			'Wolf Ranch is Georgetown\'s most established master-planned community and one of the few in the metro with 13 miles of dedicated trails as a primary amenity. Westin Homes and Perry Homes both build here, which means you can compare floor plans and contracts side by side before committing. Georgetown ISD is a solid, well-resourced district with a well-regarded high school. The community sits with quick access to I-35 and Georgetown\'s growing job base, including the semiconductor supply chain anchored by Samsung Taylor.',
+			'Wolf Ranch is Georgetown\'s most established master-planned community and one of the few in the metro with 13 miles of dedicated trails as a primary amenity. Several builders sell here on different lot widths, which means you can compare floor plans and prices side by side before committing. Georgetown ISD is a solid, well-resourced district with a well-regarded high school. The community sits with quick access to I-35 and Georgetown\'s growing job base, including the semiconductor supply chain anchored by Samsung Taylor.',
 		highlights: [
 			'13 miles of trails — top-tier outdoor amenity in Georgetown',
-			'Two builders to compare: Westin Homes and Perry Homes',
+			'Several builders to compare, from Pulte Homes to Westin Homes',
 			'Georgetown ISD — established district with strong high school',
 			'Amenity center and resort pool standard for the community',
 			'Accessible to I-35 for commutes south to Round Rock and Austin',
@@ -555,7 +555,7 @@ export const COMMUNITIES: Community[] = [
 			'Confirm which sections are still under active build-out and which are complete',
 			'HOA fees plus MUD taxes add meaningful cost to the monthly payment — get the full number',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 
 	// ---------- ROUND ROCK ----------

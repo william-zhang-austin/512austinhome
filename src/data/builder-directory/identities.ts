@@ -11,20 +11,33 @@ import type { BuilderIdentity } from './types';
 const UNREVIEWED: BuilderIdentity[] = [
 	// Verified selling at Hawkes Landing, Leander on 2026-12-24. No review written yet.
 	{ slug: 'drb-homes', name: 'DRB Homes' },
+	// Verified selling in Georgetown on 2026-12-24. No reviews written yet.
+	{ slug: 'westin-homes', name: 'Westin Homes' },
+	// Pulte's 55+ brand, on its own domain. Sun City Texas, Georgetown.
+	{ slug: 'del-webb', name: 'Del Webb' },
 ];
 
 // Each builder's own domain(s). Evidence for a relationship must be read on one of
 // these, never on a portal. Add a builder here before adding its first relationship.
 const DOMAINS: Record<string, string[]> = {
+	'ashton-woods': ['ashtonwoods.com'],
 	'brohn-homes': ['brohnhomes.com'],
+	'chesmar-homes': ['chesmar.com'],
 	'coventry-homes': ['coventryhomes.com'],
 	'david-weekley-homes': ['davidweekleyhomes.com'],
+	'del-webb': ['delwebb.com'],
+	'dr-horton': ['drhorton.com'],
 	'drb-homes': ['drbhomes.com'],
+	'gfo-home': ['gfohome.com'],
 	'highland-homes': ['highlandhomes.com'],
+	'kb-home': ['kbhome.com'],
+	'lennar': ['lennar.com'],
 	'mi-homes': ['mihomes.com'],
 	'perry-homes': ['perryhomes.com'],
+	'pulte-homes': ['pulte.com'],
 	'taylor-morrison': ['taylormorrison.com'],
 	'toll-brothers': ['tollbrothers.com'],
+	'westin-homes': ['westin-homes.com'],
 };
 
 export const BUILDER_IDENTITIES: BuilderIdentity[] = [

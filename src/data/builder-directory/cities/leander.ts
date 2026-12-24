@@ -140,7 +140,7 @@ export const LEANDER: DirectoryCity = {
 		return out;
 	},
 
-	nearbyCitySlugs: ['cedar-park'],
+	nearbyCitySlugs: ['cedar-park', 'georgetown'],
 	comparisonSlugs: ['leander-vs-cedar-park', 'georgetown-vs-leander'],
 	relatedBlog: [{ id: 'leander-tx-development-projects', label: 'Leander development projects' }],
 	contentUpdated: '2026-12-24',

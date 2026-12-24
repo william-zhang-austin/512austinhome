@@ -142,7 +142,7 @@ export const CEDAR_PARK: DirectoryCity = {
 		return out;
 	},
 
-	nearbyCitySlugs: ['leander'],
+	nearbyCitySlugs: ['leander', 'georgetown'],
 	comparisonSlugs: ['leander-vs-cedar-park', 'round-rock-vs-cedar-park'],
 	relatedBlog: [],
 	contentUpdated: '2026-12-24',

@@ -55,6 +55,8 @@ const WATCHLIST = [
   '/builders/in/cedar-park/',
   '/new-construction/leander/',
   '/new-construction/cedar-park/',
+  // Added 2026-12-24: Georgetown directory page ('/new-construction/georgetown/' is already above).
+  '/builders/in/georgetown/',
 ];
 
 function pull() {

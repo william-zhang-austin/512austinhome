@@ -278,12 +278,12 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Georgetown ISD', 'Liberty Hill ISD'],
 		nearbyEmployers: ['Samsung Taylor', 'Dell', 'Southwestern University'],
 		medianPriceRange: '$350K-$650K',
-		newConstructionPriceRange: '$345K-$750K',
+		newConstructionPriceRange: '$290K-$1M+',
 		commuteToDowntown: '35-50 minutes',
 		county: 'Williamson County',
 		location: 'North of Austin along I-35',
-		contentUpdated: '2026-09-23',
-		shortAnswer: 'Georgetown is a fast-growing city in Williamson County, about 30 miles north of downtown Austin along I-35, and one of the largest new-construction markets in the metro. Buyers choose mainly between master-planned communities like Wolf Ranch, Parkside on the River, and Morningstar, with new homes generally running from the low $300s to over $750,000 as of 2026. Two districts serve the area, Georgetown ISD and Liberty Hill ISD, and most new communities carry MUD or PID taxes on top of the county rate.',
+		contentUpdated: '2026-12-24',
+		shortAnswer: 'Georgetown is a fast-growing city in Williamson County, about 30 miles north of downtown Austin along I-35, and one of the largest new-construction markets in the metro. Buyers choose mainly between master-planned communities like Wolf Ranch, Parkside on the River, Nolina and Parmer Ranch. On builder pages checked December 24, 2026, published starting prices ran from the $290s to the $980s. Georgetown ISD serves most communities, with Leander, Liberty Hill, Florence and Jarrell ISD on the edges, and most new communities carry MUD or PID taxes on top of the county rate.',
 		taxNotes: 'Most new-construction communities in and around Georgetown sit inside a Municipal Utility District or Public Improvement District. These add roughly 0.5 to 1.0 percent to the property tax rate and can push the effective rate above 2.5 percent in newer sections. MUD rates fall over time as the district pays down its infrastructure debt, but the first years are the highest. The rate varies by community and by phase within the same community.',
 		commuteNotes: 'Downtown Austin is roughly 30 miles south, about 35 to 45 minutes off-peak and 45 to 75 minutes in weekday rush hour on I-35. Most Georgetown buyers do not commute downtown. They work the north tech corridor, which makes the real commute 20 to 35 minutes. Toll 130 is the common bypass when I-35 is bad, and the multi-year I-35 Capital Express construction through central Austin is expected to affect the corridor for several more years.',
 		caseFor: [
@@ -313,7 +313,7 @@ export const CITIES: CityData[] = [
 		newConstructionFaqs: [
 			{
 				question: 'How much do new construction homes cost in Georgetown, TX?',
-				answer: 'Georgetown new construction ranges from $310K at Morningstar (Meritage) to $750K at Wolf Ranch (Perry Homes and Westin Homes). Parkside on the River by Taylor Morrison fills the mid-range at $470K-$700K. Liberty Hill ISD zoning communities tend to be the best value plays in the area.',
+				answer: 'On builder pages checked December 24, 2026, published starting prices in Georgetown ran from the $290s at Rancho San Gabriel (Brohn Homes and D.R. Horton) to the $980s for Perry Homes on its largest lots at Parkside on the River West. Wolf Ranch started at $417,990 with Pulte Homes and Parkside on the River at $424,990 with DRB Homes. A starting price is before the lot premium, options and design selections. The Georgetown home builders page lists each builder, community and published price.',
 			},
 			{
 				question: 'Is Georgetown too far from Austin for commuting?',
@@ -321,7 +321,7 @@ export const CITIES: CityData[] = [
 			},
 			{
 				question: 'Which school district is better in Georgetown — Georgetown ISD or Liberty Hill ISD?',
-				answer: 'Both are solid. Georgetown ISD is the more established district with a broader range of programs. Liberty Hill ISD is smaller and fast-improving — it has been one of the fastest-rising districts in the region. Liberty Hill ISD communities (like Morningstar and Parkside on the River) tend to offer lower entry prices than Georgetown ISD options.',
+				answer: 'Both are solid. Georgetown ISD is the more established district with a broader range of programs. Liberty Hill ISD is smaller and fast-improving. It has been one of the fastest-rising districts in the region. Check the district for the exact address: on pages checked December 24, 2026, builders printed Georgetown ISD for most Georgetown communities, Leander ISD for parts of Parkside on the River and for Parkside Peninsula, and Liberty Hill ISD for Lively Ranch.',
 			},
 		],
 		sellFaqs: [
