@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:directory": "astro build && node scripts/check-directory-output.mjs"
+    "check:directory": "astro build && node scripts/check-directory-output.mjs",
+    "verify": "node scripts/verify-site.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",

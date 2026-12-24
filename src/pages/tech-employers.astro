@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import techCorridor from '../assets/austin-tech-corridor.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SchemaMarkup from '../components/SchemaMarkup.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -137,13 +139,13 @@ const collectionPageSchema = {
 			<span class="accent-bar mt-6"></span>
 		</header>
 
-		<img
-			src="/src/assets/austin-tech-corridor.png"
-			alt="Austin tech corridor aerial showing the Silicon Hills corridor from North Austin to Southeast Austin"
-			class="w-full rounded-xl mb-12 object-cover"
-			width="1200"
-			height="630"
+		<Image
+			src={techCorridor}
+			alt="Aerial view of office buildings among tree-covered hills and neighborhoods at sunset"
+			widths={[640, 960, 1376]}
+			sizes="(min-width: 896px) 832px, 100vw"
 			loading="eager"
+			class="w-full h-auto rounded-xl mb-12"
 		/>
 
 		<!-- Intro -->
