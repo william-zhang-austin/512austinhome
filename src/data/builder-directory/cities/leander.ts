@@ -135,7 +135,7 @@ export const LEANDER: DirectoryCity = {
 		});
 		out.push({
 			question: 'What should I do before visiting a model home in Leander?',
-			answer: 'Contact your buyer\'s agent before the first visit. Some builders will not recognize an agent who was not registered when you first walked in, and the sales consultant in the model works for the builder. Text me the builder and community, and I will register you, check the homes available that day and ask for the current incentives in writing. Call or text (512) 766-3188.',
+			answer: 'Contact your buyer\'s agent before the first visit. Some builders will not recognize an agent who was not registered when you first walked in, and the sales consultant in the model works for the builder. Text me the builder and community, and I will register you, check which homes are still available and ask for the current incentives in writing. Call or text (512) 766-3188.',
 		});
 		return out;
 	},

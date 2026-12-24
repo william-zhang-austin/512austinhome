@@ -113,7 +113,7 @@ export const CEDAR_PARK: DirectoryCity = {
 		if (cc) {
 			out.push({
 				question: 'What is still available at Cross Creek in Cedar Park?',
-				answer: `When I checked (${ctx.checkedLabel}), Brohn Homes printed "${cc.statusQuote}" for Cross Creek.${cc.remainingNote ? ` ${cc.remainingNote}` : ''}${cc.startingPrice.published ? ` The community headline reads "${cc.startingPrice.published}".` : ''} The last homes in a community can sell within days, so text me before you plan a visit and I will check what is left that morning.`,
+				answer: `When I checked (${ctx.checkedLabel}), Brohn Homes printed "${cc.statusQuote}" for Cross Creek.${cc.remainingNote ? ` ${cc.remainingNote}` : ''}${cc.startingPrice.published ? ` The community headline reads "${cc.startingPrice.published}".` : ''} The last homes in a community can sell within days, so text me before you plan a visit and I will check what is left before you go.`,
 			});
 		}
 		if (cr && hc) {

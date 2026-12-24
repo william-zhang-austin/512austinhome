@@ -154,7 +154,8 @@ const month = new Date(`${OFFERS_AS_OF}T12:00:00Z`).toLocaleDateString('en-US', 
 				.then(function (r) {
 					if (!r.ok) throw new Error(String(r.status));
 					set({ done: true });
-					track('Incentives Signup', { page: location.pathname });
+					// The bot trap answers "ok" too, so only count a signup when the hidden field is empty.
+					if (!form.website.value) track('Incentives Signup', { page: location.pathname, placement: 'slide-in' });
 					location.href = '/builder-incentives/?from=' + encodeURIComponent(location.pathname);
 				})
 				.catch(function () {

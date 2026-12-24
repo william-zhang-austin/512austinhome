@@ -157,7 +157,7 @@ const graph: Record<string, unknown>[] = [
 
 		{ctx.rows.length === 0 ? (
 			<section class="mb-12">
-				<p class="text-lg text-primary leading-relaxed">I am re-checking which builders are selling in {city.cityName} against each builder's own pages. Until that is done this page lists none, because a stale list sends buyers to sales offices for homes that are gone. Text me the community you are looking at and I will check it today.</p>
+				<p class="text-lg text-primary leading-relaxed">I am re-checking which builders are selling in {city.cityName} against each builder's own pages. Until that is done this page lists none, because a stale list sends buyers to sales offices for homes that are gone. Text me the community you are looking at and I will check it for you.</p>
 			</section>
 		) : (
 			<section class="mb-8">
@@ -221,14 +221,20 @@ const graph: Record<string, unknown>[] = [
 						)}
 					</>
 				) : (
-					<p class="text-text-muted text-sm leading-relaxed">No current written offer is verified for the builders selling in {city.cityName} as of {offersLabel}. That says nothing about what a builder will do on a specific home. Send me the address and I will ask the builder's representative that day.</p>
+					<p class="text-text-muted text-sm leading-relaxed">No current written offer is verified for the builders selling in {city.cityName} as of {offersLabel}. That says nothing about what a builder will do on a specific home. Send me the address and I will ask the builder's representative.</p>
 				)}
 			</section>
 		)}
 
 		{ctx.rows.length > 0 && (
 			<div class="mb-16">
-				<IncentivesInline offer="incentives" />
+				<IncentivesInline
+					offer="incentives"
+					city={city.citySlug}
+					heading={`Get the ${city.cityName} homes still available, with each builder's written incentives`}
+					sub={`Builder sites show starting prices, not what is left. Tell me where to send it and I will check which homes are still available in ${city.cityName} and what each builder will put in writing. You also get my current Austin incentives list right away.`}
+					button={`Send me the ${city.cityName} list`}
+				/>
 			</div>
 		)}
 
@@ -329,7 +335,7 @@ const graph: Record<string, unknown>[] = [
 
 		<div class="bg-primary rounded-2xl p-8 sm:p-10 mb-10 text-center text-white">
 			<h2 class="font-display text-2xl font-bold mb-3">Tell me which two {city.cityName} communities you are considering.</h2>
-			<p class="text-white/70 mb-6 max-w-lg mx-auto">I will check the homes available today, ask for the incentives in writing and set up your first visit with your representation in place.</p>
+			<p class="text-white/70 mb-6 max-w-lg mx-auto">I will check which homes are still available, ask for the incentives in writing and set up your first visit with your representation in place.</p>
 			<div class="flex flex-col sm:flex-row gap-4 justify-center">
 				<a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-primary bg-white rounded-lg hover:bg-white/90 transition-all no-underline" data-directory-event="Directory Tour Request" data-page-type="city" data-city={city.citySlug} data-placement="cta">Compare my builder options</a>
 				<a href="#schedule" class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white border-2 border-white/30 rounded-lg hover:bg-white/10 transition-all no-underline" data-directory-event="Directory Booking Click" data-page-type="city" data-city={city.citySlug} data-placement="cta">Schedule a call</a>

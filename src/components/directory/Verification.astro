@@ -24,7 +24,7 @@ const mailto = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 <section class="mb-16" id="how-checked">
 	<h2 class="font-display text-2xl font-bold text-primary mb-3">How this information was checked</h2>
 	<p class="text-text-muted text-sm leading-relaxed mb-3">I read each builder's own community page for the selling status, the published starting price and the homes listed as ready. A builder appears here only when its own page shows it selling in that community. Written incentives come from dated builder communications, last reviewed {longDate(OFFERS_AS_OF)}. If a builder does not print a detail, the page says so and I do not fill it in from anywhere else.</p>
-	<p class="text-text-muted text-sm leading-relaxed mb-5">Prices and availability change between checks. A row comes off this page {EXPIRE_DAYS} days after its last check, or {EXPIRE_DAYS_FINAL} days for a community in its final homes, unless I have read the builder's page again. Before you tour, tell me the home and I will check it that day.</p>
+	<p class="text-text-muted text-sm leading-relaxed mb-5">Prices and availability change between checks. A row comes off this page {EXPIRE_DAYS} days after its last check, or {EXPIRE_DAYS_FINAL} days for a community in its final homes, unless I have read the builder's page again. Before you tour, tell me the home and I will check it first.</p>
 
 	{rows.length > 0 && (
 		<details class="bg-surface rounded-xl border border-border p-5 mb-5 group" data-directory-toggle="Directory Verification Open" data-page-type={pageType}>

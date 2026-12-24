@@ -14,8 +14,14 @@ interface Props {
 	offer?: 'incentives' | 'guide';
 	/** Builder names to put in the incentives heading, e.g. ['Toll Brothers'] or ['Lennar', 'D.R. Horton']. */
 	builders?: string[];
+	/** Page-specific wording (builder directory city pages). Same form, same lead path, same delivery page. */
+	heading?: string;
+	sub?: string;
+	button?: string;
+	/** Directory city slug, sent to Follow Up Boss with the lead so William sees which city list they asked for. */
+	city?: string;
 }
-const { offer = 'incentives', builders = [] } = Astro.props;
+const { offer = 'incentives', builders = [], heading, sub, button, city } = Astro.props;
 const who = builders.length ? builders.join(' and ') : 'Austin builder';
 
 const COPY = {
@@ -36,13 +42,16 @@ const COPY = {
 		event: 'Negotiation Guide Signup',
 	},
 }[offer];
+if (heading) COPY.heading = heading;
+if (sub) COPY.sub = sub;
+if (button) COPY.button = button;
 ---
 
 <section class="bg-accent-light rounded-2xl p-6 sm:p-8 border-l-4 border-accent mb-12" aria-labelledby="ii-title">
 	<h2 id="ii-title" class="font-display text-xl sm:text-2xl font-bold text-primary mb-2">{COPY.heading}</h2>
 	<p class="text-sm text-text-muted leading-relaxed mb-5">{COPY.sub}</p>
 
-	<form id="ii-form" data-form={COPY.form} data-next={COPY.next} data-event={COPY.event} data-offer={offer} novalidate>
+	<form id="ii-form" data-form={COPY.form} data-next={COPY.next} data-event={COPY.event} data-offer={offer} data-city={city} novalidate>
 		<div class="grid sm:grid-cols-3 gap-3 mb-3">
 			<div>
 				<label class="ii-label" for="ii-name">Name</label>
@@ -104,6 +113,7 @@ const COPY = {
 				page: location.pathname, referrer: document.referrer,
 				utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
 			};
+			if (form.dataset.city) body.answers = { 'Asked for': 'homes still available in ' + form.dataset.city };
 			btn.disabled = true;
 			btn.textContent = 'Sending...';
 			fetch('/api/lead-fub/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -111,7 +121,8 @@ const COPY = {
 					if (!r.ok) throw new Error(String(r.status));
 					// Signed up here, so the slide-in never shows again.
 					try { localStorage.setItem('ic-state', JSON.stringify({ done: true })); } catch (_) {}
-					track(form.dataset.event, { page: location.pathname, placement: 'inline', offer: form.dataset.offer });
+					// The bot trap answers "ok" too, so only count a signup when the hidden field is empty.
+					if (!form.website.value) track(form.dataset.event, { page: location.pathname, placement: 'inline', offer: form.dataset.offer });
 					location.href = form.dataset.next + '?from=' + encodeURIComponent(location.pathname);
 				})
 				.catch(function () {
