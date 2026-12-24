@@ -4,6 +4,7 @@ import SchemaMarkup from '../../components/SchemaMarkup.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import InventoryCTA from '../../components/InventoryCTA.astro';
 import { COMMUNITIES, priceRangeLabel } from '../../data/communities';
+import { communityPriceLabel } from '../../lib/builder-directory';
 import { TOPIC_LINKS } from '../../data/search-links';
 
 // District groupings are derived from the community data, so this page can never
@@ -96,7 +97,7 @@ const description = `New construction in Austin's strongest school districts: ${
 						<a href={`/new-construction/communities/${c.slug}/`} class="block bg-surface border border-border rounded-xl p-5 no-underline hover:border-accent transition-colors group">
 							<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
 								<span class="font-display font-bold text-primary group-hover:text-accent transition-colors">{c.name}</span>
-								<span class="text-accent font-bold text-sm">{priceRangeLabel(c)}</span>
+								<span class="text-accent font-bold text-sm">{communityPriceLabel(c)}</span>
 							</div>
 							<span class="text-sm text-text-muted">{c.city} · {c.builder}{c.schoolDistrict !== g.name ? ` · ${c.schoolDistrict.replace(g.name, '').replace(/[()]/g, '').trim()}` : ''}</span>
 						</a>

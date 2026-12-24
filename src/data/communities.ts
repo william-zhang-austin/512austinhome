@@ -9,6 +9,7 @@ export interface Community {
 	builder: string;
 	city: 'Pflugerville' | 'Leander' | 'Hutto' | 'Georgetown' | 'Round Rock' | 'Austin' | 'Dripping Springs' | 'Jonestown' | 'Manor' | 'Cedar Park' | 'Liberty Hill' | 'Kyle' | 'Elgin' | 'San Marcos' | 'Bee Cave';
 	cityUrl: string;
+	/** Builder sales-office address. Kept for William's own reference only: never rendered on a page or in schema (2026-12-24), because a buyer should reach William before a sales office. */
 	address?: string;
 	priceFrom: number;
 	priceTo?: number;
@@ -264,7 +265,7 @@ export const COMMUNITIES: Community[] = [
 		heroImage: 'https://cdn.tollbrothers.com/communities/masters/687/images-resized/Travisso_Palazzo-Clubhouse_2_CC_RET_RGB_1920.jpg',
 		tagline: 'Hill Country views + the best amenity package in Leander.',
 		summary:
-			'Travisso is the luxury master-planned community in Leander and one of the few places in the north metro where you get real Hill Country views without crossing into Lakeway pricing. The amenity package is serious — the 9,200 sqft Palazzo Clubhouse, resort pool, and a separate Forum amenity with sport courts, yoga studio, and bocce. Both Toll Brothers and Taylor Morrison build here across five collections (Capri, Siena, Naples, Florence, Verona), which lets you size into the community from $599K all the way to $2M+.',
+			'Travisso is the luxury master-planned community in Leander and one of the few places in the north metro where you get real Hill Country views without crossing into Lakeway pricing. The amenity package is serious — the 9,200 sqft Palazzo Clubhouse, resort pool, and a separate Forum amenity with sport courts, yoga studio, and bocce. Both Toll Brothers and Taylor Morrison build here across five collections (Capri, Siena, Naples, Florence, Verona), which lets you size into the community from under $400K to well over $1 million, going by the starting prices the builders published in December 2026.',
 		highlights: [
 			'Unparalleled Texas Hill Country views from most homesites',
 			'Two builders across five collections — broad price and design range',
@@ -273,13 +274,13 @@ export const COMMUNITIES: Community[] = [
 			'Leander ISD — top-ranked district in the metro',
 		],
 		watchOuts: [
-			'Starting price is $599K — this is luxury, not entry-level',
-			'15 quick-move-in homes currently range $731K to $2M',
+			'Only one Toll Brothers collection started under $600K in December 2026 (Capri, from $394,995). The rest is luxury pricing',
+			'Quick-move-in homes sell and get repriced week to week, so ask for the current list',
 			'Further from downtown Austin than entry-level Leander communities',
 			'HOA likely significant given the amenity package — confirm before signing',
 		],
 		incentives: 'Both builders currently offering reduced-rate financing on quick-move-in homes. Confirm terms before registering.',
-		updatedDate: '2026-04-13',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'wildspring',
@@ -303,7 +304,7 @@ export const COMMUNITIES: Community[] = [
 		],
 		tagline: 'Toll Brothers build quality at the lower end of Leander pricing.',
 		summary:
-			'Wildspring is Toll Brothers\' more accessible Leander community — you get Toll\'s design and build quality starting at $530K, which is about $70K less than their Travisso entry point. 12 home designs across the Arbor and Grove collections, ranging up to nearly 3,900 sqft. First-floor primary bedrooms on most designs, open-concept great rooms, and large luxury kitchens with islands. Zoned to Rouse High School, one of Leander ISD\'s stronger high schools.',
+			'Wildspring is Toll Brothers\' more accessible Leander community — you get Toll\'s design and build quality starting at $548,995 on Toll\'s own page in December 2026. Toll\'s Travisso now starts lower, at $394,995 for its smallest collection, so compare the two collection by collection. 12 home designs across the Arbor and Grove collections, ranging up to nearly 3,900 sqft. First-floor primary bedrooms on most designs, open-concept great rooms, and large luxury kitchens with islands. Zoned to Rouse High School, one of Leander ISD\'s stronger high schools.',
 		highlights: [
 			'Toll Brothers quality at a lower entry price than Travisso',
 			'12 home designs across two collections — strong selection',
@@ -316,7 +317,7 @@ export const COMMUNITIES: Community[] = [
 			'Lot premiums can be significant — ask up front',
 			'Community amenities lighter than Travisso',
 		],
-		updatedDate: '2026-04-13',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'leander-estates',
@@ -338,7 +339,7 @@ export const COMMUNITIES: Community[] = [
 		homeTypes: ['Single family — estate lots'],
 		tagline: 'One-acre lots in Leander ISD — the rare Austin "land + new build" play.',
 		summary:
-			'Leander Estates is a different animal from the typical production community. David Weekley is building ranch-style homes on one-acre lots — that alone makes it stand out in a market where most new construction sits on 60-foot lots. If you want space for a shop, a pool, a garden, or just distance from your neighbor, this is the most accessible way to get a one-acre Leander ISD address without building custom. Starting at $775K, which for one-acre land in Leander is actually a competitive number.',
+			'Leander Estates is a different animal from the typical production community. David Weekley is building ranch-style homes on one-acre lots — that alone makes it stand out in a market where most new construction sits on 60-foot lots. If you want space for a shop, a pool, a garden, or just distance from your neighbor, this is the most accessible way to get a one-acre Leander ISD address without building custom. David Weekley\'s page read "From the $800s" in December 2026, with one plan listed from $779,990, which for one-acre land in Leander is actually a competitive number.',
 		highlights: [
 			'One-acre homesites — extremely rare in Austin new construction',
 			'Ranch-style single-story plans emphasized',
@@ -352,7 +353,7 @@ export const COMMUNITIES: Community[] = [
 			'Longer commute to central Austin — this is rural Leander, not close-in',
 			'Base price doesn\'t include a lot premium — ask for total delivered price',
 		],
-		updatedDate: '2026-04-13',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'palmera-ridge',
@@ -360,10 +361,9 @@ export const COMMUNITIES: Community[] = [
 		builder: 'Highland Homes, Perry Homes, Coventry Homes',
 		city: 'Leander',
 		cityUrl: '/neighborhoods/cedar-park/',
-		priceFrom: 270000,
-		priceTo: 688000,
-		sqftMin: 1500,
-		sqftMax: 3500,
+		priceFrom: 740000,
+		sqftMin: 2682,
+		sqftMax: 5600,
 		bedsMin: 3,
 		bedsMax: 5,
 		bathsMin: 2,
@@ -379,10 +379,10 @@ export const COMMUNITIES: Community[] = [
 		],
 		tagline: 'The rare multi-builder Leander community — three builders, one HOA.',
 		summary:
-			'Palmera Ridge is a 426-acre master-planned community with roughly 1,000 homes at buildout. Three builders — Highland Homes, Perry Homes, and Coventry Homes — compete for buyers, which gives you more floor plans and more price points under one HOA than most Leander communities. Starting in the $270s through Highland\'s smaller plans and stretching to the high $600s for Perry\'s larger designs. On-site Tarvin Elementary means your kids don\'t cross a major road to get to school.',
+			'Palmera Ridge is a 426-acre master-planned community with roughly 1,000 homes at buildout. Three builders — Highland Homes, Perry Homes, and Coventry Homes — compete for buyers, which gives you more floor plans and more price points under one HOA than most Leander communities. As of December 24, 2026, all three builders describe what is left as final opportunities, and their published starting prices run from the $740s (Highland Homes) to the $940s (Perry Homes). On-site Tarvin Elementary means your kids don\'t cross a major road to get to school.',
 		highlights: [
 			'Three builders compete for buyers — more leverage for you',
-			'Starting in the $270s — entry-level Leander ISD access',
+			'All three builders are in their final homes as of December 2026, per each builder\'s own page',
 			'Two pools and two amenity centers in one community',
 			'On-site Tarvin Elementary',
 			'Many cul-de-sac homesites — low traffic',
@@ -393,7 +393,7 @@ export const COMMUNITIES: Community[] = [
 			'Highland\'s entry-level homes have tight layouts — walk through before committing',
 			'Confirm MUD tax rate and year-2 property tax estimate before signing',
 		],
-		updatedDate: '2026-04-13',
+		updatedDate: '2026-12-24',
 	},
 
 	// ---------- HUTTO ----------
@@ -698,7 +698,7 @@ export const COMMUNITIES: Community[] = [
 		youtubeId: 'aHN8ixlyXZA',
 		tagline: 'MI Homes in Leander ISD — straightforward product with top schools.',
 		summary:
-			'Edgewood is MI Homes\' Leander community and a clean choice for buyers whose primary filter is Leander ISD. MI Homes is a publicly traded national builder that tends to produce well-executed floor plans without the premium pricing of Toll Brothers or David Weekley. The price range from the low $430s to the low $620s covers the bulk of the Leander ISD buyer pool. MI Homes in Texas has been expanding, and Edgewood is positioned as their flagship Leander community — expect a full model complex and a broad floor plan selection.',
+			'Edgewood is MI Homes\' Leander community and a clean choice for buyers whose primary filter is Leander ISD. MI Homes is a publicly traded national builder that tends to produce well-executed floor plans without the premium pricing of Toll Brothers or David Weekley. M/I Homes printed a starting price of $496,990 for Edgewood in December 2026, which still reaches much of the Leander ISD buyer pool. MI Homes in Texas has been expanding, and Edgewood is positioned as their flagship Leander community — expect a full model complex and a broad floor plan selection.',
 		highlights: [
 			'Leander ISD — the primary reason buyers choose this community',
 			'MI Homes is a national public builder with predictable quality and warranty support',
@@ -712,7 +712,7 @@ export const COMMUNITIES: Community[] = [
 			'Lot premiums and design center upgrades can push base prices up significantly',
 			'35–45 minute drive to central Austin in peak traffic',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'parkside-peninsula',
@@ -1083,7 +1083,7 @@ export const COMMUNITIES: Community[] = [
 		// TODO: confirm current numbers — video filmed at Hawkes Landing by Brightland Homes; pricing has likely shifted since filming
 		slug: 'hawkes-landing',
 		name: 'Hawkes Landing',
-		builder: 'Brightland Homes',
+		builder: 'DRB Homes',
 		city: 'Leander',
 		cityUrl: '/neighborhoods/cedar-park/',
 		priceFrom: 450000,
@@ -1102,21 +1102,21 @@ export const COMMUNITIES: Community[] = [
 		youtubeId: 'jEXDj4MUlmc',
 		tagline: 'Single-story, 3-car garage, lake views — the Leander ISD community that checks the rare boxes.',
 		summary:
-			'Hawkes Landing is the community I point buyers to when they have a hard "must-have" list: single story, 3-car garage, Leander ISD, and a view. The Vanderbilt floor plan is the flagship — it hits all of those on a single level, which is genuinely difficult to find in Austin new construction under $600K. Brightland Homes is a Texas-based builder that carries a reputation for quality finishes and a more personalized build process than the volume nationals. The Leander location puts you in Leander ISD without the Travisso price premium, and the lake views visible from several homesites are real.',
+			'Hawkes Landing is the community I point buyers to when they have a hard "must-have" list: single story, 3-car garage, Leander ISD, and a view. The Vanderbilt floor plan is the flagship — it hits all of those on a single level, which is genuinely difficult to find in Austin new construction under $600K. The community sold under the Brightland Homes name when I toured it, with a reputation for quality finishes, and now sells under the DRB Homes name. The Leander location puts you in Leander ISD without the Travisso price premium, and the lake views visible from several homesites are real.',
 		highlights: [
 			'Single-story Vanderbilt floor plan with 3-car garage — extremely rare combination in Leander ISD',
 			'Lake views available on select homesites',
-			'Brightland Homes — Texas-based builder with above-average finish quality',
+			'Above-average finish quality when I toured it under the Brightland Homes name',
 			'Leander ISD — top-ranked district in the Austin metro',
 			'Strong resale differentiator: single story + 3-car garage appeals to a wide buyer pool',
 		],
 		watchOuts: [
-			'Brightland Homes is smaller than national builders — verify warranty terms and local trade network',
+			'The builder name on this community changed from Brightland Homes to DRB Homes. Ask which company stands behind the warranty',
 			'Single-story floor plans use more land, so lot sizes are constrained — walk the lot before committing',
 			'35–45 minutes to downtown Austin; confirm your specific commute is workable',
 			'Confirm which homesites have genuine lake views versus marketing descriptions — ask for a site map',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 	{
 		// TODO: confirm current numbers — Sonoma Heights by Coventry Homes; starting price ~$400K in 2024, likely higher now; school district is likely Round Rock ISD given 10-minute proximity to Dell HQ in NW Austin/Round Rock border area
@@ -1431,7 +1431,7 @@ export const COMMUNITIES: Community[] = [
 		homeTypes: ['Single family — luxury'],
 		tagline: 'Toll Brothers luxury in Cedar Park -- the first major new community in years.',
 		summary:
-			'Crestline at Brushy Creek is Toll Brothers\' grand-opening Cedar Park community (March 2026) and the first major luxury development in the city in years. Two collections -- Cypress (6 designs, mid-$900s) and Juniper (6 designs, from $1.4M) -- on 60- and 70-foot homesites with 3-car garages standard. Direct access to the Brushy Creek Regional Trail is a lifestyle anchor. Important: this community is zoned to Round Rock ISD, not Leander ISD, despite the Cedar Park address.',
+			'Crestline at Brushy Creek is Toll Brothers\' grand-opening Cedar Park community (March 2026) and the first major luxury development in the city in years. Two collections -- Cypress (from $962,995) and Juniper (from $1,142,995), as Toll Brothers published them in December 2026 -- on 60- and 70-foot homesites with 3-car garages standard. Direct access to the Brushy Creek Regional Trail is a lifestyle anchor. Important: this community is zoned to Round Rock ISD, not Leander ISD, despite the Cedar Park address.',
 		highlights: [
 			'First major luxury community to open in Cedar Park in years',
 			'Toll Brothers design studio for extensive personalization',
@@ -1441,12 +1441,12 @@ export const COMMUNITIES: Community[] = [
 		],
 		watchOuts: [
 			'Zoned to Round Rock ISD, NOT Leander ISD -- verify before purchasing',
-			'$950K-$1.4M+ price point limits buyer pool',
+			'A starting price near $1 million limits the buyer pool',
 			'Design center and lot premiums add $100K-$300K to base price',
 			'Limited lot count -- community will sell out',
 		],
 		incentives: 'Toll Brothers offers design center credits and rate buydowns through TB Mortgage. Confirm current terms at sales office.',
-		updatedDate: '2026-04-23',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'cross-creek-cedar-park',
@@ -1468,9 +1468,9 @@ export const COMMUNITIES: Community[] = [
 		schoolDistrict: 'Leander ISD',
 		amenities: ['Community amenities', 'Energy-efficient construction', 'Near Lakeline Park trails'],
 		homeTypes: ['Single family'],
-		tagline: 'The most attainable detached homes in Cedar Park -- Leander ISD from ~$400K.',
+		tagline: 'The most attainable new detached homes in Cedar Park, in Leander ISD and down to their final homes.',
 		summary:
-			'Cross Creek is Brohn Homes\' Cedar Park community and the most attainable price point for detached single-family homes in the city. Modern Hill Country architecture with energy-efficient construction standard (solar-ready, Energy Star appliances, tankless water heaters). Leander ISD zoning is the headline -- this is one of the only ways to get into a top school district with new construction under $500K in Cedar Park. Near Lakeline Park with 3 miles of trails.',
+			'Cross Creek is Brohn Homes\' Cedar Park community and the most attainable price point for detached single-family homes in the city. Modern Hill Country architecture with energy-efficient construction standard (solar-ready, Energy Star appliances, tankless water heaters). Leander ISD zoning is the headline -- this has been one of the few ways into a top school district with new construction in Cedar Park. In December 2026 Brohn\'s page showed one unsold home, at $560,245. Near Lakeline Park with 3 miles of trails.',
 		highlights: [
 			'Most attainable detached new construction in Cedar Park',
 			'Leander ISD zoning -- top-rated district',
@@ -1485,7 +1485,7 @@ export const COMMUNITIES: Community[] = [
 			'Get current price sheet directly from sales office',
 		],
 		incentives: 'Brohn Homes offers closing cost assistance and rate buydowns through preferred lenders. Terms vary monthly.',
-		updatedDate: '2026-04-23',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'whitestone-preserve-cedar-park',

@@ -12,13 +12,15 @@ interface Props {
 	image?: string;
 	canonical?: string;
 	type?: string;
+	/** Keep the page out of search (links still followed). Used by directory pages that fail their publish gate. */
+	noindex?: boolean;
 }
 
 const canonicalURL = Astro.props.canonical
 	? new URL(Astro.props.canonical)
 	: new URL(Astro.url.pathname, Astro.site);
 
-const { title: rawTitle, description: rawDescription, image, type = 'website' } = Astro.props;
+const { title: rawTitle, description: rawDescription, image, type = 'website', noindex = false } = Astro.props;
 
 // Keep titles inside Google's ~60-character display: the brand suffix is the
 // first thing to go, since the domain already shows beside every result.
@@ -70,6 +72,7 @@ const ogImage = image || new URL('/og-default.jpg', Astro.site).href;
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex,follow" />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -108,7 +111,7 @@ const ogImage = image || new URL('/og-default.jpg', Astro.site).href;
 		if (!a) return;
 		var h = a.getAttribute('href') || '';
 		if (h.indexOf('tel:') === 0) plausible('Phone Click');
-		else if (h.indexOf('mailto:') === 0) plausible('Email Click');
+		else if (h.indexOf('mailto:') === 0 && !a.hasAttribute('data-correction')) plausible('Email Click');
 		else if (/nhb\.app|lifeinaustintx\.com/.test(a.hostname)) plausible('Home Search Click', { props: { destination: a.hostname } });
 	});
 	window.addEventListener('message', function (e) {

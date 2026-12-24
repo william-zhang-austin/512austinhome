@@ -1,0 +1,11 @@
+---
+// One JSON-LD @graph for a directory page. The page builds the nodes from the same
+// arrays it renders, so the markup can never list something the page does not show.
+interface Props {
+	graph: Record<string, unknown>[];
+}
+const { graph } = Astro.props;
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

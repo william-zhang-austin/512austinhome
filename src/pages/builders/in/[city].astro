@@ -1,0 +1,351 @@
+---
+// Builder directory, city page: "Home Builders in {City}, TX".
+// Owns the query "home builders in {city}". The city's housing, schools, taxes and
+// commute stay on /new-construction/{city}/, and each builder's quality and
+// negotiating notes stay on /builders/{slug}/. This page is the comparison between them.
+//
+// Data: src/data/builder-directory/ (relationships + city editorial), read through
+// src/lib/builder-directory.ts, which drops stale rows and applies the publish gate.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SchemaMarkup from '../../../components/SchemaMarkup.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import TidyCalEmbed from '../../../components/TidyCalEmbed.astro';
+import IncentivesInline from '../../../components/IncentivesInline.astro';
+import BuilderTable from '../../../components/directory/BuilderTable.astro';
+import LocalComparison from '../../../components/directory/LocalComparison.astro';
+import Verification from '../../../components/directory/Verification.astro';
+import FirstVisit from '../../../components/directory/FirstVisit.astro';
+import DirectoryTracking from '../../../components/directory/DirectoryTracking.astro';
+import DirectorySchema from '../../../components/directory/DirectorySchema.astro';
+import { getCollection } from 'astro:content';
+import { PHONE, SITE_URL } from '../../../consts';
+import { BUILDERS } from '../../../data/builders';
+import { CITIES } from '../../../data/cities';
+import { COMPARISONS } from '../../../data/comparisons';
+import { offerScopeLabel, offersForBuilderInCity, OFFERS_AS_OF } from '../../../data/current-offers';
+import {
+	builderName, builtDirectoryCities, cityContext, cityGate, cityModified, communityHref, directoryCity, distinct,
+	longDate, priceInSentence, publishedDirectoryCities, reviewHref, validateDirectory,
+} from '../../../lib/builder-directory';
+
+export function getStaticPaths() {
+	return builtDirectoryCities().map((c) => ({ params: { city: c.citySlug } }));
+}
+
+const check = validateDirectory();
+if (check.errors.length) throw new Error(`Builder directory data is invalid:\n- ${check.errors.join('\n- ')}`);
+
+const city = directoryCity(Astro.params.city!)!;
+const ctx = cityContext(city);
+const gate = cityGate(city);
+const indexable = gate.pass;
+const hub = CITIES.find((c) => c.slug === city.citySlug);
+
+const title = `Home Builders in ${city.cityName}, TX`;
+const description = city.metaDescription;
+const canonical = `${SITE_URL}/builders/in/${city.citySlug}/`;
+const modified = cityModified(city);
+const hasRows = ctx.rows.length > 0;
+// With no current rows the page shows neither the answer nor the FAQs, so it builds neither.
+const shortAnswer = hasRows ? city.shortAnswer(ctx) : '';
+const faqs = hasRows ? city.faqs(ctx) : [];
+
+const builderSlugs = distinct(ctx.rows.map((r) => r.builderSlug));
+const builderBlocks = builderSlugs.map((slug) => {
+	const review = BUILDERS.find((b) => b.slug === slug);
+	const rows = ctx.rows.filter((r) => r.builderSlug === slug);
+	// Only offers whose written scope allows them on this city's page.
+	const offers = offersForBuilderInCity(slug, city.citySlug, rows.map((r) => r.communitySlug).filter((c): c is string => Boolean(c)));
+	return { slug, name: builderName(slug), review, rows, offers };
+});
+const withOffers = builderBlocks.filter((b) => b.offers.length > 0);
+const offersLabel = longDate(OFFERS_AS_OF);
+// builders.ts was written before the no-em-dash rule; keep them out of this page.
+const plain = (t: string) => t.replace(/\s*[—–]\s*/g, ', ');
+
+const live = publishedDirectoryCities();
+const nearby = city.nearbyCitySlugs.map((s) => live.find((c) => c.citySlug === s)).filter((c) => c !== undefined);
+const comparisons = city.comparisonSlugs
+	.map((slug) => COMPARISONS.find((c) => c.slug === slug))
+	.filter((c) => c !== undefined)
+	.map((c) => {
+		const nameOf = (s: string) => CITIES.find((x) => x.slug === s)?.name ?? s;
+		return { href: `/compare/${c.slug}/`, label: `${nameOf(c.a)} vs ${nameOf(c.b)}` };
+	});
+const blogIds = new Set((await getCollection('blog')).map((p) => p.id));
+const posts = city.relatedBlog.filter((p) => blogIds.has(p.id));
+
+const crumbs = [
+	{ name: 'Home', url: '/' },
+	{ name: 'Home Builders', url: '/builders/' },
+	{ name: city.cityName, url: `/builders/in/${city.citySlug}/` },
+];
+
+const graph: Record<string, unknown>[] = [
+	{
+		'@type': 'CollectionPage',
+		'@id': `${canonical}#webpage`,
+		url: canonical,
+		name: title,
+		description,
+		inLanguage: 'en-US',
+		dateModified: modified,
+		isPartOf: { '@id': `${SITE_URL}#website` },
+		author: { '@id': `${SITE_URL}/about#william-zhang` },
+		publisher: { '@id': `${SITE_URL}#agent` },
+		about: { '@id': `${SITE_URL}/new-construction/${city.citySlug}/#city` },
+		...(hasRows && { mainEntity: { '@id': `${canonical}#builders` } }),
+		...(faqs.length > 0 && { hasPart: { '@id': `${canonical}#faq` } }),
+		breadcrumb: { '@id': `${canonical}#breadcrumb` },
+	},
+	{
+		'@type': 'City',
+		'@id': `${SITE_URL}/new-construction/${city.citySlug}/#city`,
+		name: city.cityName,
+		containedInPlace: { '@type': 'State', name: 'Texas' },
+	},
+	...(hasRows ? [{
+		'@type': 'ItemList',
+		'@id': `${canonical}#builders`,
+		name: `Home builders in ${city.cityName}, TX`,
+		numberOfItems: builderBlocks.length,
+		itemListOrder: 'https://schema.org/ItemListOrderAscending',
+		itemListElement: builderBlocks.map((b, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			...(reviewHref(b.slug) && { url: `${SITE_URL}${reviewHref(b.slug)}` }),
+			item: {
+				'@type': 'Organization',
+				'@id': reviewHref(b.slug) ? `${SITE_URL}${reviewHref(b.slug)}#organization` : `${SITE_URL}/builders/#organization-${b.slug}`,
+				name: b.name,
+			},
+		})),
+	}] : []),
+	...(faqs.length > 0 ? [{
+		'@type': 'FAQPage',
+		'@id': `${canonical}#faq`,
+		mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+	}] : []),
+	{
+		'@type': 'BreadcrumbList',
+		'@id': `${canonical}#breadcrumb`,
+		itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${SITE_URL}${c.url}` })),
+	},
+];
+---
+
+<BaseLayout title={title} description={description} noindex={!indexable}>
+	<SchemaMarkup type="agent" />
+	<DirectorySchema graph={graph} />
+
+	<div class="max-w-4xl mx-auto px-5 sm:px-8 py-16">
+
+		<nav class="text-xs text-text-muted mb-6" aria-label="Breadcrumb">
+			<a href="/" class="text-text-muted hover:text-accent no-underline">Home</a>
+			<span class="mx-1.5">/</span>
+			<a href="/builders/" class="text-text-muted hover:text-accent no-underline">Home Builders</a>
+			<span class="mx-1.5">/</span>
+			<span class="text-primary">{city.cityName}</span>
+		</nav>
+
+		<header class="mb-8">
+			<h1 class="font-display text-3xl sm:text-5xl font-bold text-primary tracking-tight mb-4">{title}</h1>
+			{ctx.rows.length > 0 && (
+				<p class="text-xs text-text-muted">Builder pages checked {ctx.checkedLabel} · {ctx.builderNames.length} builders across {ctx.communityNames.length} communities · Reviewed by <a href="/about/" class="text-text-muted underline hover:text-accent">William Zhang</a>, buyer's agent</p>
+			)}
+		</header>
+
+		{ctx.rows.length === 0 ? (
+			<section class="mb-12">
+				<p class="text-lg text-primary leading-relaxed">I am re-checking which builders are selling in {city.cityName} against each builder's own pages. Until that is done this page lists none, because a stale list sends buyers to sales offices for homes that are gone. Text me the community you are looking at and I will check it today.</p>
+			</section>
+		) : (
+			<section class="mb-8">
+				<p class="text-accent font-semibold text-xs uppercase tracking-widest mb-3">The short answer</p>
+				<p class="text-lg text-primary leading-relaxed">{shortAnswer}</p>
+				<p class="text-sm text-text-muted leading-relaxed mt-3">{city.scopeNote}</p>
+			</section>
+		)}
+
+		<FirstVisit pageType="city" citySlug={city.citySlug} cityName={city.cityName} />
+
+		{ctx.rows.length > 0 && (
+			<section class="mb-16" id="builders">
+				<h2 class="font-display text-2xl font-bold text-primary mb-2">Builders selling new homes in {city.cityName}</h2>
+				<p class="text-text-muted text-sm leading-relaxed mb-5">One row for each builder in each community, in alphabetical order. The price is the builder's own published starting price on the date shown, before the lot premium and options. A builder is listed only when its own page shows it selling there.</p>
+				<BuilderTable rows={ctx.rows} variant="city" pageType="city" caption={`Home builders selling in ${city.cityName}, TX, by community, with builder-published starting prices checked ${ctx.checkedLabel}`} />
+			</section>
+		)}
+
+		{ctx.comparison && <LocalComparison result={ctx.comparison} pageType="city" />}
+
+		{ctx.rows.length > 0 && (
+			<section class="mb-16">
+				<h2 class="font-display text-2xl font-bold text-primary mb-6">What I would check before choosing a builder in {city.cityName}</h2>
+				<div class="space-y-6">
+					{city.observations.map((o) => (
+						<div>
+							<h3 class="font-display text-lg font-bold text-primary mb-2">{o.heading}</h3>
+							<p class="text-text-muted text-sm leading-relaxed">{o.body(ctx)}</p>
+						</div>
+					))}
+				</div>
+			</section>
+		)}
+
+		{ctx.rows.length > 0 && (
+			<section class="mb-12" id="incentives">
+				<h2 class="font-display text-2xl font-bold text-primary mb-2">Which {city.cityName} builders have written incentives?</h2>
+				<p class="text-xs uppercase tracking-widest text-text-muted mb-4">Offers reviewed {offersLabel}</p>
+				{withOffers.length > 0 ? (
+					<>
+						<p class="text-text-muted text-sm leading-relaxed mb-5">These are offers each builder has put in writing for its Austin-area communities or for select homes. None of them names {city.cityName}, so an offer below is not a promise for a specific home here. The builder's terms decide which homes qualify. Send me the address and I will confirm what applies.</p>
+						<div class="space-y-4">
+							{withOffers.map((b) => (
+								<div class="bg-surface border border-border rounded-xl p-6">
+									<h3 class="font-display text-lg font-bold text-primary mb-3">{b.name}</h3>
+									<ul class="list-none pl-0 space-y-3 mb-3">
+										{b.offers.map((o) => (
+											<li data-ends-on={o.endsOn}>
+												<p class="text-sm text-primary leading-relaxed">{o.headline}</p>
+												<p class="text-xs text-text-muted mt-1">{offerScopeLabel(o)} · Confirmed in writing {longDate(o.verifiedOn)} · {o.source}{o.endsOn ? ` · Ends ${longDate(o.endsOn)}` : ''}</p>
+											</li>
+										))}
+									</ul>
+									<a href={`/incentives/${b.slug}/`} class="text-sm text-accent font-semibold no-underline hover:underline" data-directory-event="Directory Incentives Click" data-page-type="city" data-builder={b.slug} data-city={city.citySlug} data-placement="offers">{b.name} incentives: full terms and conditions</a>
+								</div>
+							))}
+						</div>
+						{builderBlocks.length > withOffers.length && (
+							<p class="text-text-muted text-sm leading-relaxed mt-5">No current written offer verified for {city.cityName} from {ctx.list(builderBlocks.filter((b) => b.offers.length === 0).map((b) => b.name))}. That says nothing about what a builder will do on a specific home. Those incentives are usually negotiated home by home.</p>
+						)}
+					</>
+				) : (
+					<p class="text-text-muted text-sm leading-relaxed">No current written offer is verified for the builders selling in {city.cityName} as of {offersLabel}. That says nothing about what a builder will do on a specific home. Send me the address and I will ask the builder's representative that day.</p>
+				)}
+			</section>
+		)}
+
+		{ctx.rows.length > 0 && (
+			<div class="mb-16">
+				<IncentivesInline offer="incentives" />
+			</div>
+		)}
+
+		{ctx.rows.length > 0 && (
+			<section class="mb-16">
+				<h2 class="font-display text-2xl font-bold text-primary mb-6">The {city.cityName} builders, one by one</h2>
+				<div class="space-y-5">
+					{builderBlocks.map((b) => (
+						<article class="bg-surface border border-border rounded-xl p-6">
+							<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+								<h3 class="font-display text-xl font-bold text-primary">{b.name} in {city.cityName}</h3>
+								{b.review && <span class="text-xs text-text-muted">{b.review.firstHand ? 'Firsthand experience' : 'Researched review'}</span>}
+							</div>
+							<p class="text-sm text-primary leading-relaxed mb-3"><strong>Selling at:</strong> {b.rows.map((r, i) => (<>{i > 0 && '; '}{communityHref(r) ? <a href={communityHref(r)!} class="text-accent no-underline hover:underline">{r.communityName}</a> : r.communityName}{` (${priceInSentence(r)})`}</>))}.</p>
+							{b.review ? (
+								<>
+									<p class="text-sm text-text-muted leading-relaxed mb-2">{b.review.segment}.</p>
+									<p class="text-sm text-text-muted leading-relaxed mb-2"><strong class="text-primary">What it does well:</strong> {plain(b.review.strengths[0])}</p>
+									<p class="text-sm text-text-muted leading-relaxed mb-4"><strong class="text-primary">What I would watch for:</strong> {plain(b.review.watchOuts[0])}</p>
+									<p class="text-sm">
+										<a href={`/builders/${b.slug}/`} class="text-accent font-semibold no-underline hover:underline" data-directory-event="Directory Builder Click" data-page-type="city" data-builder={b.slug} data-city={city.citySlug} data-placement="builder-block">{b.name} review</a>
+										<span class="text-text-muted mx-2">·</span>
+										<a href={`/incentives/${b.slug}/`} class="text-accent font-semibold no-underline hover:underline" data-directory-event="Directory Incentives Click" data-page-type="city" data-builder={b.slug} data-city={city.citySlug} data-placement="builder-block">{b.name} incentives</a>
+										<span class="text-text-muted mx-2">·</span>
+										<a href="#contact" class="text-accent font-semibold no-underline hover:underline" data-directory-event="Directory Tour Request" data-page-type="city" data-builder={b.slug} data-city={city.citySlug} data-placement="builder-block">Ask William about {b.name}</a>
+									</p>
+								</>
+							) : (
+								<p class="text-sm text-text-muted leading-relaxed">I have not written a review of {b.name} yet, so there is no opinion to offer here, only the facts its own page shows. <a href="#contact" class="text-accent font-semibold no-underline hover:underline" data-directory-event="Directory Tour Request" data-page-type="city" data-builder={b.slug} data-city={city.citySlug} data-placement="builder-block">Ask William about {b.name}</a></p>
+							)}
+						</article>
+					))}
+				</div>
+			</section>
+		)}
+
+		{faqs.length > 0 && (
+			<section class="mb-16" id="faq">
+				<h2 class="font-display text-2xl font-bold text-primary mb-8">{city.cityName} home builders, answered</h2>
+				<div class="space-y-4">
+					{faqs.map((f, i) => (
+						<details class="bg-surface rounded-xl border border-border p-6 group" open={i === 0}>
+							<summary class="font-display font-semibold text-primary cursor-pointer list-none flex items-center justify-between gap-4">
+								{f.question}
+								<span class="text-text-muted group-open:rotate-180 transition-transform flex-shrink-0">&#9662;</span>
+							</summary>
+							<p class="mt-3 text-text-muted text-sm leading-relaxed">{f.answer}</p>
+						</details>
+					))}
+				</div>
+			</section>
+		)}
+
+		<section class="mb-16">
+			<h2 class="font-display text-2xl font-bold text-primary mb-6">Keep exploring</h2>
+			<div class="grid sm:grid-cols-2 gap-4">
+				{hub && (
+					<a href={`/new-construction/${hub.slug}/`} class="block bg-surface border border-border rounded-xl p-5 no-underline hover:border-accent transition-colors">
+						<span class="font-display font-bold text-primary block mb-1">New construction homes in {city.cityName}</span>
+						<span class="text-sm text-text-muted">Communities, school districts, taxes, commute and the honest tradeoffs.</span>
+					</a>
+				)}
+				{nearby.map((c) => (
+					<a href={`/builders/in/${c.citySlug}/`} class="block bg-surface border border-border rounded-xl p-5 no-underline hover:border-accent transition-colors" data-directory-event="Directory City Click" data-page-type="city" data-city={c.citySlug} data-placement="nearby">
+						<span class="font-display font-bold text-primary block mb-1">Home builders in {c.cityName}</span>
+						<span class="text-sm text-text-muted">The same comparison for the builders selling next door.</span>
+					</a>
+				))}
+				{comparisons.map((c) => (
+					<a href={c.href} class="block bg-surface border border-border rounded-xl p-5 no-underline hover:border-accent transition-colors" data-directory-event="Directory Comparison Click" data-page-type="city" data-city={city.citySlug} data-destination={c.href}>
+						<span class="font-display font-bold text-primary block mb-1">{c.label}</span>
+						<span class="text-sm text-text-muted">The two cities side by side: price, schools, commute and who each one suits.</span>
+					</a>
+				))}
+				<a href="/builders/" class="block bg-surface border border-border rounded-xl p-5 no-underline hover:border-accent transition-colors">
+					<span class="font-display font-bold text-primary block mb-1">Austin home builders</span>
+					<span class="text-sm text-text-muted">Every builder I review, and the other cities in this directory.</span>
+				</a>
+				{posts.map((p) => (
+					<a href={`/blog/${p.id}/`} class="block bg-surface border border-border rounded-xl p-5 no-underline hover:border-accent transition-colors">
+						<span class="font-display font-bold text-primary block mb-1">{p.label}</span>
+						<span class="text-sm text-text-muted">Background reading for {city.cityName} buyers.</span>
+					</a>
+				))}
+				<a href="/guides/before-your-first-builder-visit/" class="block bg-surface border border-border rounded-xl p-5 no-underline hover:border-accent transition-colors">
+					<span class="font-display font-bold text-primary block mb-1">Before your first builder visit</span>
+					<span class="text-sm text-text-muted">Agent registration rules and a checklist for the sales office.</span>
+				</a>
+			</div>
+		</section>
+
+		<Verification rows={ctx.rows} pageType="city" cityName={city.cityName} />
+
+		<div class="flex items-start gap-4 mb-12">
+			<img src="/william-zhang.jpg" alt="William Zhang, Austin buyer's agent" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-full object-cover flex-shrink-0" />
+			<p class="text-sm text-text-muted leading-relaxed"><a href="/about/" class="text-primary font-semibold no-underline hover:text-accent">William Zhang</a> is an Austin-area buyer's agent with eXp Realty. He has helped 40+ families and saved buyers $400K+ across their home purchases. He reads the builder pages and writes this directory himself.</p>
+		</div>
+
+		<div class="bg-primary rounded-2xl p-8 sm:p-10 mb-10 text-center text-white">
+			<h2 class="font-display text-2xl font-bold mb-3">Tell me which two {city.cityName} communities you are considering.</h2>
+			<p class="text-white/70 mb-6 max-w-lg mx-auto">I will check the homes available today, ask for the incentives in writing and set up your first visit with your representation in place.</p>
+			<div class="flex flex-col sm:flex-row gap-4 justify-center">
+				<a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-primary bg-white rounded-lg hover:bg-white/90 transition-all no-underline" data-directory-event="Directory Tour Request" data-page-type="city" data-city={city.citySlug} data-placement="cta">Compare my builder options</a>
+				<a href="#schedule" class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white border-2 border-white/30 rounded-lg hover:bg-white/10 transition-all no-underline" data-directory-event="Directory Booking Click" data-page-type="city" data-city={city.citySlug} data-placement="cta">Schedule a call</a>
+				<a href={`tel:${PHONE.replace(/[^0-9+]/g, '')}`} class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white border-2 border-white/30 rounded-lg hover:bg-white/10 transition-all no-underline">Call {PHONE}</a>
+			</div>
+		</div>
+
+		<div id="schedule" class="mb-10 scroll-mt-20">
+			<TidyCalEmbed
+				heading={`Plan your ${city.cityName} builder visits`}
+				subheading={`Fifteen minutes. Tell me your budget and timing and I will narrow the ${city.cityName} builders to the two or three worth a Saturday, then register you before you tour.`}
+			/>
+		</div>
+
+		<ContactForm heading={`Which ${city.cityName} builders fit you?`} subheading={`Tell me your budget, when you want to move and which communities you have looked at. I will send back a short list with the homes available now and the incentives each builder has put in writing.`} />
+	</div>
+
+	<DirectoryTracking />
+</BaseLayout>

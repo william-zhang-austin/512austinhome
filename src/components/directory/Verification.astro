@@ -1,0 +1,62 @@
+---
+// "How this information was checked": the method in plain words, a collapsed table
+// of every fact with its source and date, and the correction link for builder reps.
+// Source URLs stay in the data files. The page shows the source's name and the date.
+import type { BuilderCommunity } from '../../data/builder-directory/types';
+import { EMAIL } from '../../consts';
+import { OFFERS_AS_OF } from '../../data/current-offers';
+import { EXPIRE_DAYS, EXPIRE_DAYS_FINAL, builderName, longDate, placeLabel, shortDate } from '../../lib/builder-directory';
+
+interface Props {
+	rows: BuilderCommunity[];
+	pageType: 'hub' | 'city' | 'builder';
+	cityName?: string;
+}
+const { rows, pageType, cityName } = Astro.props;
+
+const subject = encodeURIComponent(`Builder directory correction${cityName ? ` | ${cityName}` : ''}`);
+const body = encodeURIComponent(
+	['Builder:', 'Community:', 'City:', 'Fact that needs correcting:', 'Correct information:', 'Page on the builder\'s site where it is published:', 'Your name and role:'].join('\n'),
+);
+const mailto = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+---
+
+<section class="mb-16" id="how-checked">
+	<h2 class="font-display text-2xl font-bold text-primary mb-3">How this information was checked</h2>
+	<p class="text-text-muted text-sm leading-relaxed mb-3">I read each builder's own community page for the selling status, the published starting price and the homes listed as ready. A builder appears here only when its own page shows it selling in that community. Written incentives come from dated builder communications, last reviewed {longDate(OFFERS_AS_OF)}. If a builder does not print a detail, the page says so and I do not fill it in from anywhere else.</p>
+	<p class="text-text-muted text-sm leading-relaxed mb-5">Prices and availability change between checks. A row comes off this page {EXPIRE_DAYS} days after its last check, or {EXPIRE_DAYS_FINAL} days for a community in its final homes, unless I have read the builder's page again. Before you tour, tell me the home and I will check it that day.</p>
+
+	{rows.length > 0 && (
+		<details class="bg-surface rounded-xl border border-border p-5 mb-5 group" data-directory-toggle="Directory Verification Open" data-page-type={pageType}>
+			<summary class="font-display font-semibold text-primary cursor-pointer list-none flex items-center justify-between gap-4 text-sm">
+				Every fact on this page, with its source and date
+				<span class="text-text-muted group-open:rotate-180 transition-transform flex-shrink-0">&#9662;</span>
+			</summary>
+			<div class="overflow-x-auto mt-4">
+				<table class="w-full text-xs text-left border-collapse">
+					<thead>
+						<tr class="text-text-muted uppercase tracking-wide">
+							<th scope="col" class="py-2 pr-4 font-semibold">Fact</th>
+							<th scope="col" class="py-2 pr-4 font-semibold">Source</th>
+							<th scope="col" class="py-2 font-semibold whitespace-nowrap">Checked</th>
+						</tr>
+					</thead>
+					<tbody>
+						{rows.map((r) => (
+							<tr class="border-t border-border align-top">
+								<td class="py-2 pr-4 text-primary">{builderName(r.builderSlug)} at {placeLabel(r)}: selling status, starting price, ready homes</td>
+								<td class="py-2 pr-4 text-text-muted">{r.evidence.sourceLabel}. In the builder's words: "{r.statusQuote}"</td>
+								<td class="py-2 text-text-muted whitespace-nowrap">{shortDate(r.evidence.verifiedOn)}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</details>
+	)}
+
+	<div class="bg-surface rounded-xl border border-border p-5">
+		<p class="text-sm text-primary leading-relaxed mb-1"><strong>Is this listing correct?</strong></p>
+		<p class="text-sm text-text-muted leading-relaxed">If you represent a builder or community on this page, send the updated information and the page where it is published. I check every correction against the builder's own page before changing the directory. Builders cannot pay for a place or a position here. <a href={mailto} class="text-accent font-semibold no-underline hover:underline" data-correction data-directory-event="Directory Correction Click" data-page-type={pageType}>Send a correction</a></p>
+	</div>
+</section>

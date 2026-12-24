@@ -1,13 +1,26 @@
 // @ts-check
 
 import { execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
+
+// Builder directory: a city page that fails its publish gate is built with noindex
+// and must also stay out of the sitemap. (Importing TypeScript here makes Astro load
+// this config through Vite, which is expected.)
+import { austinToday, builtDirectoryCities, isCityIndexable } from './src/lib/builder-directory.ts';
+
+// One "today" (Austin time) for the whole build, so the sitemap filter, every page
+// and the offer expiry agree even if the build runs across midnight.
+process.env.DIRECTORY_AS_OF ??= austinToday();
+
+const gatedDirectoryPaths = builtDirectoryCities()
+	.filter((c) => !isCityIndexable(c.citySlug))
+	.map((c) => `/builders/in/${c.citySlug}/`);
 
 /**
  * lastmod, derived from git rather than build time.
@@ -54,6 +67,16 @@ function sourceFileForUrl(pathname) {
 		return null;
 	}
 
+	// Builder directory city pages: the city's own relationship + editorial files.
+	const directoryCity = p.match(/^builders\/in\/([a-z0-9-]+)$/);
+	if (directoryCity) {
+		// A city's comparison can use rows from a neighbouring city, so every relationships file counts.
+		return [
+			`src/data/builder-directory/cities/${directoryCity[1]}.ts`,
+			...readdirSync('src/data/builder-directory/relationships').map((f) => `src/data/builder-directory/relationships/${f}`),
+		];
+	}
+
 	// Data-driven routes: the data file is what changes, not the template.
 	if (/^new-construction\/communities(\/.+)?$/.test(p)) return 'src/data/communities.ts';
 	if (/^new-construction\/.+$/.test(p)) return 'src/data/cities.ts';
@@ -79,7 +102,7 @@ export default defineConfig({
 		mdx(),
 		// Exclude noindex pages (paid-ad landing pages, lead-magnet delivery pages) from the sitemap
 		sitemap({
-			filter: (page) => !['/home-value', '/builder-incentives/', '/negotiation-guide/'].some((p) => page.includes(p)),
+			filter: (page) => !['/home-value', '/builder-incentives/', '/negotiation-guide/', ...gatedDirectoryPaths].some((p) => page.includes(p)),
 			serialize(item) {
 				let pathname = '/';
 				try {
@@ -88,7 +111,10 @@ export default defineConfig({
 					return item;
 				}
 				const source = sourceFileForUrl(pathname);
-				const iso = source ? gitLastModified(source) : null;
+				// One file, or several: report the most recent commit across them.
+				const iso = Array.isArray(source)
+					? source.map(gitLastModified).filter(Boolean).sort().pop() ?? null
+					: source ? gitLastModified(source) : null;
 				// Omit lastmod rather than guess — a missing value is better than a wrong one.
 				if (iso) item.lastmod = iso;
 				return item;

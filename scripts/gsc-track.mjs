@@ -28,6 +28,8 @@ const today = new Date().toISOString().slice(0, 10);
 const CLUSTERS = {
   '/deals/': 'Deals',
   '/builders/': 'Builders',
+  // Added 2026-12-24: builder directory city pages (longest prefix wins, so these are counted apart from reviews).
+  '/builders/in/': 'Builder directory cities',
   '/incentives/': 'Incentives',
   '/guides/': 'Guides',
   '/compare/': 'Comparisons',
@@ -47,6 +49,12 @@ const WATCHLIST = [
   '/new-construction/best-schools/',
   '/incentives/',
   '/blog/new-construction-luxury-750k-plus-austin-2026/',
+  // Added 2026-12-24: builder directory. Watch the two city hubs beside them for lost impressions.
+  '/builders/',
+  '/builders/in/leander/',
+  '/builders/in/cedar-park/',
+  '/new-construction/leander/',
+  '/new-construction/cedar-park/',
 ];
 
 function pull() {

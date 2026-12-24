@@ -1,0 +1,35 @@
+---
+// On a community guide: the starting prices each builder publishes for this community,
+// from the builder directory's verified rows. Renders nothing when no row is current,
+// so it disappears on its own if nobody re-checks the builder pages.
+import { CITIES } from '../../data/cities';
+import { NOT_PUBLISHED, STATUS_LABEL, builderName, dateRangeLabel, isCityIndexable, reviewHref, rowsForCommunity } from '../../lib/builder-directory';
+
+interface Props {
+	communitySlug: string;
+}
+const { communitySlug } = Astro.props;
+const rows = rowsForCommunity(communitySlug).sort((a, b) => builderName(a.builderSlug).localeCompare(builderName(b.builderSlug)));
+const checked = dateRangeLabel(rows.map((r) => r.evidence.verifiedOn));
+const citySlug = rows[0]?.citySlug;
+const cityName = CITIES.find((c) => c.slug === citySlug)?.name ?? '';
+const showCityLink = citySlug ? isCityIndexable(citySlug) : false;
+---
+
+{rows.length > 0 && (
+	<div class="bg-surface border border-border rounded-xl p-6 mb-10" id="builder-prices">
+		<p class="text-accent font-semibold text-xs uppercase tracking-widest mb-3">Builder-published starting prices · checked {checked}</p>
+		<ul class="space-y-3 list-none pl-0 mb-3">
+			{rows.map((r) => (
+				<li class="text-sm text-primary leading-relaxed">
+					{reviewHref(r.builderSlug) ? <a href={reviewHref(r.builderSlug)!} class="font-semibold text-primary no-underline hover:text-accent">{builderName(r.builderSlug)}</a> : <span class="font-semibold">{builderName(r.builderSlug)}</span>}
+					{r.collection ? ` (${r.collection})` : ''}: <strong>{r.startingPrice.published ?? NOT_PUBLISHED}</strong>.
+					{r.priceNote && <span class="text-text-muted"> {r.priceNote}</span>}
+					{r.remainingNote && <span class="text-text-muted"> {r.remainingNote}</span>}
+					<span class="text-text-muted"> Status: {STATUS_LABEL[r.status].toLowerCase()}.</span>
+				</li>
+			))}
+		</ul>
+		<p class="text-text-muted text-xs mb-0">Read on each builder's own community page. A starting price is before the lot premium, options and design selections, and it changes without notice.{showCityLink && <> <a href={`/builders/in/${citySlug}/`} class="text-accent font-semibold no-underline hover:underline">Compare other builders in {cityName}</a></>}</p>
+	</div>
+)}

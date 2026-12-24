@@ -3,12 +3,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SchemaMarkup from '../../components/SchemaMarkup.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { BUILDERS } from '../../data/builders';
+import LocalComparison from '../../components/directory/LocalComparison.astro';
+import Verification from '../../components/directory/Verification.astro';
+import FirstVisit from '../../components/directory/FirstVisit.astro';
+import DirectoryTracking from '../../components/directory/DirectoryTracking.astro';
+import DirectorySchema from '../../components/directory/DirectorySchema.astro';
+import { SITE_URL } from '../../consts';
+import { cityContext, directoryCitiesForBuilder, publishedDirectoryCities, validateDirectory } from '../../lib/builder-directory';
+
+const check = validateDirectory();
+if (check.errors.length) throw new Error(`Builder directory data is invalid:\n- ${check.errors.join('\n- ')}`);
+// Re-check reminders and gated cities show up in the build log (local and Vercel).
+for (const w of check.warnings) console.warn(`[builder-directory] ${w}`);
+
+// Directory cities that pass the publish gate today, with their verified counts.
+const directoryCities = publishedDirectoryCities().map((c) => ({ city: c, ctx: cityContext(c) }));
+const featured = directoryCities.find((d) => d.ctx.comparison)?.ctx.comparison ?? null;
+const latestCheck = directoryCities.map((d) => d.ctx.rows.map((r) => r.evidence.verifiedOn).sort().pop() ?? '').sort().pop();
+const coverage = (slug: string) => directoryCitiesForBuilder(slug);
 
 const firstHand = BUILDERS.filter((b) => b.firstHand);
 const others = BUILDERS.filter((b) => !b.firstHand);
 
-const title = 'Austin New Home Builders | Honest Buyer-Side Reviews | 512 Austin Home';
-const description = 'Buyer-side reviews of the new home builders active in Austin, TX: price range, what each does well, what to watch for, how they negotiate, and the contract clauses that cost buyers money.';
+const title = 'New Home Builders in Austin, TX';
+const description = 'Compare Austin-area home builders by city, community and published starting price, with buyer-side reviews of what each does well and what to watch for.';
 
 const faqs = [
 	{
@@ -35,17 +53,110 @@ const faqs = [
 	<SchemaMarkup type="faq" data={{ questions: faqs }} />
 	<SchemaMarkup type="breadcrumb" data={{ items: [
 		{ name: 'Home', url: '/' },
-		{ name: 'Builders', url: '/builders/' },
+		{ name: 'Home Builders', url: '/builders/' },
 	] }} />
+	<DirectorySchema graph={[
+		{
+			'@type': 'CollectionPage',
+			'@id': `${SITE_URL}/builders/#webpage`,
+			url: `${SITE_URL}/builders/`,
+			name: title,
+			description,
+			inLanguage: 'en-US',
+			...(latestCheck && { dateModified: latestCheck }),
+			isPartOf: { '@id': `${SITE_URL}#website` },
+			author: { '@id': `${SITE_URL}/about#william-zhang` },
+			publisher: { '@id': `${SITE_URL}#agent` },
+			mainEntity: { '@id': `${SITE_URL}/builders/#builders` },
+			...(directoryCities.length > 0 && { hasPart: { '@id': `${SITE_URL}/builders/#cities` } }),
+		},
+		{
+			'@type': 'ItemList',
+			'@id': `${SITE_URL}/builders/#builders`,
+			name: 'New home builders reviewed in the Austin, TX area',
+			numberOfItems: BUILDERS.length,
+			itemListElement: [...firstHand, ...others].map((b, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				url: `${SITE_URL}/builders/${b.slug}/`,
+				item: { '@type': 'Organization', '@id': `${SITE_URL}/builders/${b.slug}/#organization`, name: b.name },
+			})),
+		},
+		...(directoryCities.length > 0 ? [{
+			'@type': 'ItemList',
+			'@id': `${SITE_URL}/builders/#cities`,
+			name: 'Home builders by city in the Austin, TX area',
+			numberOfItems: directoryCities.length,
+			itemListElement: directoryCities.map((d, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				url: `${SITE_URL}/builders/in/${d.city.citySlug}/`,
+				name: `Home builders in ${d.city.cityName}, TX`,
+			})),
+		}] : []),
+	]} />
 
 	<div class="max-w-4xl mx-auto px-5 sm:px-8 py-16">
 		<header class="mb-8">
-			<h1 class="font-display text-3xl sm:text-5xl font-bold text-primary tracking-tight mb-4">Austin New Home Builders</h1>
+			<h1 class="font-display text-3xl sm:text-5xl font-bold text-primary tracking-tight mb-4">New Home Builders in Austin, TX</h1>
 		</header>
 
 		<section class="mb-12">
 			<p class="text-accent font-semibold text-xs uppercase tracking-widest mb-3">The short answer</p>
 			<p class="text-lg text-primary leading-relaxed">There are roughly two dozen builders active in the Austin metro, and they fall into three groups: high-volume national builders competing on incentives at the entry level, Texas-based move-up builders competing on specification, and semi-custom builders competing on flexibility. Which group is right depends on whether your constraint is the monthly payment, the house itself, or getting a specific plan. These are buyer-side reviews, so each one includes what to watch for, not only what they do well.</p>
+		</section>
+
+		{directoryCities.length > 0 && (
+			<section class="mb-12" id="by-city">
+				<h2 class="font-display text-2xl font-bold text-primary mb-2">Find home builders by city</h2>
+				<p class="text-text-muted text-sm leading-relaxed mb-5">Start with where you want to live. Each city page lists the builders selling there now, the community, and the starting price each builder publishes, checked against the builder's own page. I add a city only after I have verified it, so the list is short on purpose.</p>
+				<div class="grid sm:grid-cols-2 gap-4">
+					{directoryCities.map((d) => (
+						<a href={`/builders/in/${d.city.citySlug}/`} class="block bg-surface border border-border rounded-xl p-6 no-underline hover:border-accent transition-colors group" data-directory-event="Directory City Click" data-page-type="hub" data-city={d.city.citySlug} data-placement="city-grid">
+							<h3 class="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors mb-1">Home builders in {d.city.cityName}, TX</h3>
+							<p class="text-sm text-text-muted mb-2">{d.ctx.builderNames.length} builders across {d.ctx.communityNames.length} communities, checked {d.ctx.checkedLabel}</p>
+							<p class="text-sm text-text-muted">{d.ctx.list(d.ctx.builderNames)}</p>
+						</a>
+					))}
+				</div>
+				<p class="text-text-muted text-sm leading-relaxed mt-4">Looking somewhere else? The <a href="/new-construction/" class="text-accent no-underline hover:underline">new construction guides by city</a> cover Georgetown, Pflugerville, Round Rock, Hutto, Manor and more while I verify those builder lists.</p>
+			</section>
+		)}
+
+		<FirstVisit pageType="hub" target="#contact" />
+
+		{featured && <LocalComparison result={featured} pageType="hub" />}
+
+		<section class="mb-16" id="at-a-glance">
+			<h2 class="font-display text-2xl font-bold text-primary mb-2">Austin builders at a glance</h2>
+			<p class="text-text-muted text-sm leading-relaxed mb-5">Every builder I review, where it sits in the market, whether I have dealt with it myself, and the cities where I have verified it selling.</p>
+			<div class="bg-surface border border-border rounded-xl overflow-x-auto">
+				<table class="w-full text-sm text-left border-collapse">
+					<caption class="sr-only">New home builders in the Austin, TX area: market segment, review basis and verified city coverage</caption>
+					<thead>
+						<tr class="bg-warm-dark text-text-muted text-xs uppercase tracking-wide">
+							<th scope="col" class="px-4 py-3 font-semibold">Builder</th>
+							<th scope="col" class="px-4 py-3 font-semibold">Market segment</th>
+							<th scope="col" class="px-4 py-3 font-semibold">Review basis</th>
+							<th scope="col" class="px-4 py-3 font-semibold">Verified selling in</th>
+						</tr>
+					</thead>
+					<tbody>
+						{[...BUILDERS].sort((a, b) => a.name.localeCompare(b.name)).map((b) => (
+							<tr class="border-t border-border align-top">
+								<th scope="row" class="px-4 py-3 font-display font-bold"><a href={`/builders/${b.slug}/`} class="text-accent no-underline hover:underline" data-directory-event="Directory Builder Click" data-page-type="hub" data-builder={b.slug} data-placement="at-a-glance">{b.name}</a></th>
+								<td class="px-4 py-3 text-text-muted">{b.segment}</td>
+								<td class="px-4 py-3 text-text-muted">{b.firstHand ? 'Firsthand experience' : 'Researched review'}</td>
+								<td class="px-4 py-3 text-text-muted">
+									{coverage(b.slug).length > 0
+										? coverage(b.slug).map((c, i) => (<>{i > 0 && ', '}<a href={`/builders/in/${c.citySlug}/`} class="text-accent no-underline hover:underline">{c.cityName}</a></>))
+										: 'Coverage under review'}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
 		</section>
 
 		<section class="mb-16">
@@ -119,6 +230,10 @@ const faqs = [
 			</div>
 		</section>
 
+		<Verification rows={[]} pageType="hub" />
+
 		<ContactForm heading="Not sure which builder fits?" subheading="Tell me your budget, the suburbs you're considering, and what matters most — payment, finish, or flexibility. I'll tell you which builders are actually worth your Saturday." />
 	</div>
+
+	<DirectoryTracking />
 </BaseLayout>

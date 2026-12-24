@@ -140,17 +140,17 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Leander ISD'],
 		nearbyEmployers: ['Apple', 'Dell', 'Samsung', 'Tesla'],
 		medianPriceRange: '$400K-$700K',
-		newConstructionPriceRange: '$270K-$2M+',
+		newConstructionPriceRange: '$395K-$1.2M+',
 		commuteToDowntown: '30-45 minutes',
 		county: 'Williamson County (with sections in Travis County)',
 		location: 'Northwest metro, on the US-183A toll corridor',
 		contentUpdated: '2026-09-23',
-		shortAnswer: 'Leander sits northwest of Austin on the US-183A toll corridor and is the largest new-construction market in Leander ISD, consistently the highest-rated large district in the metro. New construction runs from roughly $270,000 at entry-level communities like Palmera Ridge to over $2 million at Travisso, the widest range of any Austin suburb. The commute favours the northwest tech campuses, and most new communities carry MUD or PID taxes.',
+		shortAnswer: 'Leander sits northwest of Austin on the US-183A toll corridor and is the largest new-construction market in Leander ISD, consistently the highest-rated large district in the metro. Builder-published starting prices ran from about $395,000 at Travisso to over $1.1 million in December 2026, a wide range for one district. The commute favours the northwest tech campuses, and most new communities carry MUD or PID taxes.',
 		taxNotes: 'MUD and PID assessments are common across Leander\'s new communities and are the main reason a Leander new build can cost more per month than a more expensive Cedar Park resale one exit south. Rates vary substantially between communities and between phases. Ask for the combined rate and the district\'s remaining debt schedule for the exact address.',
 		commuteNotes: 'Downtown Austin is 30 to 45 minutes, and most buyers here are not commuting downtown. US-183A reaches Apple\'s Parmer Lane campus in 20 to 30 minutes and is materially faster than I-35 for the northwest corridor. The CapMetro Red Line has a Leander station, which is genuinely useful for downtown commuters and is one of the few rail options in the metro.',
 		caseFor: [
 			'Leander ISD, which is the strongest draw here and the main reason families choose this corridor over the I-35 suburbs.',
-			'The widest new-construction price range in the metro, from the $270s to over $2 million, so the district is reachable at several budgets.',
+			'A wide new-construction price range, with builder-published starting prices from the $390s to over $1 million in December 2026, so the district is reachable at several budgets.',
 			'US-183A is a genuinely fast commute to the northwest tech campuses, and it is a toll road rather than a reconstruction zone.',
 			'Hill Country terrain and tree cover in the western communities, which most north-metro suburbs do not have.',
 			'A CapMetro Red Line station, which is a real alternative for downtown commuters.',
@@ -170,12 +170,12 @@ export const CITIES: CityData[] = [
 			'In the western Hill Country communities, price insurance before committing. Wildfire exposure is priced differently out there than in the flatter north metro.',
 			'Register your agent before the first visit, particularly at the larger master plans where on-site agents are the builder\'s.',
 		],
-		description: 'Leander is the top choice for families prioritizing school quality. Leander ISD is consistently the highest-rated large district in the Austin metro. New construction ranges from $270K entry-level at Palmera Ridge to $2M+ luxury at Travisso, with the widest selection of any Austin suburb.',
+		description: 'Leander is the top choice for families prioritizing school quality. Leander ISD is consistently the highest-rated large district in the Austin metro. Builder-published starting prices ran from about $395K to over $1.1M in December 2026, with one of the widest selections of any Austin suburb.',
 		sellDescription: 'Leander homes command a premium because of Leander ISD. Families relocating to Austin consistently target Leander for school quality, making it one of the most liquid resale markets in the metro. Demand is especially strong for homes zoned to top-rated elementary and high schools.',
 		newConstructionFaqs: [
 			{
 				question: 'How much do new construction homes cost in Leander, TX?',
-				answer: 'Leander has the widest new construction price range in the Austin metro. Entry-level starts at $270K at Palmera Ridge (Highland Homes). Mid-range runs $450K-$650K at communities like Horizon Lake (Pulte), Edgewood (MI Homes), and Hawkes Landing (Brightland). Luxury ranges from $530K at Wildspring (Toll Brothers) to $2M+ at Travisso (Toll Brothers and Taylor Morrison).',
+				answer: 'Starting prices the builders published for Leander, checked December 24, 2026: Toll Brothers from $394,995 at Travisso and from $548,995 at Wildspring, M/I Homes from $496,990 at Edgewood, DRB Homes from $499,990 at Hawkes Landing, and David Weekley Homes from the $800s on one-acre homesites at Leander Estates. Palmera Ridge now starts in the $740s and its three builders are down to final opportunities. A starting price is before the lot premium and options. The current builder-by-builder list is at 512austinhome.com/builders/in/leander/.',
 			},
 			{
 				question: 'Why is Leander ISD so popular with Austin homebuyers?',
@@ -183,7 +183,7 @@ export const CITIES: CityData[] = [
 			},
 			{
 				question: 'Which Leander communities have the best value right now?',
-				answer: 'For pure value, Palmera Ridge starts in the $270s with Leander ISD zoning — that is the lowest entry point into the district. Horizon Lake by Pulte offers strong standard finishes starting at $465K. Deerbrooke Cottages offers detached condos for lock-and-leave buyers under $420K. For the best amenity package, Travisso is unmatched but starts at $600K.',
+				answer: 'As of December 24, 2026, the lowest builder-published starting price I verified in Leander ISD is $394,995 at Travisso, for Toll Brothers\' smallest collection. Edgewood by M/I Homes follows from $496,990 and Hawkes Landing by DRB Homes from $499,990. Palmera Ridge, once the lowest entry point into the district, now starts in the $740s and is in its final homes. For the amenity package, Travisso is unmatched. Value depends on the specific home, so ask me to compare two or three in writing.',
 			},
 			{
 				question: 'How far is Leander from downtown Austin?',

@@ -178,7 +178,7 @@ export const BUILDERS: Builder[] = [
 		slug: 'coventry-homes',
 		name: 'Coventry Homes',
 		priceRange: '$400K-$750K',
-		segment: 'Move-up, part of the"Homes by" family',
+		segment: 'Move-up, part of the "Homes by" family',
 		firstHand: true,
 		shortAnswer: 'Coventry Homes builds move-up product in the Austin metro, roughly $400,000 to $750,000, and is part of the same family as Plantation Homes and Village Builders. They are active in the larger Georgetown and north-metro master plans. Coventry sits between the volume builders and the semi-custom builders on both finish level and flexibility, and their incentives typically arrive as closing-cost credits rather than price cuts.',
 		strengths: [

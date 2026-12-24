@@ -12,6 +12,7 @@ import { EMPLOYERS } from '../../data/employers';
 import { COMPARISONS } from '../../data/comparisons';
 import InventoryCTA from '../../components/InventoryCTA.astro';
 import { CITY_LINKS } from '../../data/search-links';
+import { communityPriceLabel, isCityIndexable } from '../../lib/builder-directory';
 
 export async function getStaticPaths() {
 	return CITIES.map((city) => ({
@@ -21,6 +22,8 @@ export async function getStaticPaths() {
 }
 
 const { city } = Astro.props;
+// True when /builders/in/{city}/ is live: that page owns the builder-by-builder comparison.
+const hasBuilderDirectory = isCityIndexable(city.slug);
 const communities = COMMUNITIES.filter(
 	(c) => c.city === city.name || (city.slug === 'austin' && c.city === 'Austin') || (city.slug === 'dripping-springs' && c.city === 'Dripping Springs')
 ).sort((a, b) => a.priceFrom - b.priceFrom);
@@ -166,7 +169,7 @@ const updatedLabel = city.contentUpdated
 						<a href={`/new-construction/communities/${c.slug}/`} class="block bg-surface border border-border rounded-xl p-6 no-underline hover:border-accent transition-colors group">
 							<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
 								<h3 class="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors">{c.name}</h3>
-								<span class="text-accent font-bold text-sm">{priceRangeLabel(c)}</span>
+								<span class="text-accent font-bold text-sm">{communityPriceLabel(c)}</span>
 							</div>
 							<p class="text-sm text-text-muted mb-3">{c.builder} &middot; {sqftRangeLabel(c)} &middot; {bedsLabel(c)} &middot; {c.schoolDistrict}</p>
 							<p class="text-sm text-text-muted">{c.tagline}</p>
@@ -181,6 +184,9 @@ const updatedLabel = city.contentUpdated
 			<section class="mb-16">
 				<h2 class="font-display text-2xl font-bold text-primary mb-4">Builders active in {city.name}</h2>
 				<p class="text-text-muted text-sm mb-4">Builders with communities on this page. Each one prices, negotiates, and handles upgrades differently, and the incentive packages are rarely the same two months running.</p>
+				{hasBuilderDirectory && (
+					<p class="text-sm mb-4"><a href={`/builders/in/${city.slug}/`} class="text-accent font-semibold no-underline hover:underline">Compare home builders in {city.name}</a><span class="text-text-muted">: who is selling now, in which community, and the starting price each one publishes.</span></p>
+				)}
 				{builderProfiles.length > 0 ? (
 					<ul class="grid sm:grid-cols-2 gap-3 list-none pl-0">
 						{builderProfiles.map((b) => (

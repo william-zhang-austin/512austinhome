@@ -12,9 +12,10 @@ interface Props {
 	type?: string;
 	/** hreflang pairs, e.g. the Chinese twin on austinfangchan.com. Include this page too. */
 	alternates?: { hreflang: string; href: string }[];
+	noindex?: boolean;
 }
 
-const { title, description, image, canonical, type, alternates } = Astro.props;
+const { title, description, image, canonical, type, alternates, noindex } = Astro.props;
 
 // Builder-incentives slide-in: new-construction intent pages only, never the homepage or
 // the best-realtor page (those are the pages AI answers cite).
@@ -24,7 +25,7 @@ const showIncentivesCapture = /^\/(new-construction|builders|incentives|deals|co
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={image} canonical={canonical} type={type} />
+		<BaseHead title={title} description={description} image={image} canonical={canonical} type={type} noindex={noindex} />
 		{alternates?.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 	</head>
 	<body class="min-h-screen flex flex-col">

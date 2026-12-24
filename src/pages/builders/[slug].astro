@@ -12,6 +12,9 @@ import IncentivesInline from '../../components/IncentivesInline.astro';
 import CurrentOffers from '../../components/CurrentOffers.astro';
 import { OFFERS_AS_OF } from '../../data/current-offers';
 import { BUILDER_LINKS } from '../../data/search-links';
+import BuilderTable from '../../components/directory/BuilderTable.astro';
+import DirectoryTracking from '../../components/directory/DirectoryTracking.astro';
+import { communityPriceLabel, directoryCitiesForBuilder, longDate, publishedDirectoryCities, rowsForBuilder } from '../../lib/builder-directory';
 
 export async function getStaticPaths() {
 	return BUILDERS.map((builder) => ({
@@ -31,6 +34,13 @@ const communities = COMMUNITIES.filter(
 
 // Cities this builder has communities in, linked to their city pages.
 const builderCities = CITIES.filter((city) => communities.some((c) => c.city === city.name));
+
+// Builder directory: rows where this builder's own page shows it selling, read recently.
+// Separate from `communities` above, which is the older free-text match.
+const liveDirectoryCities = publishedDirectoryCities().map((c) => c.citySlug);
+const verifiedRows = rowsForBuilder(builder.slug).filter((r) => liveDirectoryCities.includes(r.citySlug));
+const directoryCities = directoryCitiesForBuilder(builder.slug);
+const verifiedLabel = verifiedRows.length ? longDate(verifiedRows.map((r) => r.evidence.verifiedOn).sort()[0]) : '';
 
 const title = builder.seoTitle
 	? `${builder.seoTitle} | 512 Austin Home`
@@ -138,6 +148,15 @@ const COMPARISONS: Record<string, { slug: string; label: string }> = {
 		</section>
 
 
+		{verifiedRows.length > 0 && (
+			<section class="mb-16" id="where-selling">
+				<h2 class="font-display text-2xl font-bold text-primary mb-2">Where {builder.name} is selling, checked on its own pages</h2>
+				<p class="text-text-muted text-sm leading-relaxed mb-5">Read on {builder.name.endsWith('s') ? `${builder.name}'` : `${builder.name}'s`} community pages on {verifiedLabel}. The price is the starting price {builder.name} publishes, before the lot premium and options. I have checked these cities so far, so a community missing here is not a statement that {builder.name} has left it.</p>
+				<BuilderTable rows={verifiedRows} variant="builder" pageType="builder" liveCitySlugs={liveDirectoryCities} caption={`Where ${builder.name} is selling new homes around Austin, TX, with published starting prices checked ${verifiedLabel}`} />
+				<p class="text-sm text-text-muted mt-4">Compare {builder.name} with the other builders there: {directoryCities.map((c, i) => (<>{i > 0 && ', '}<a href={`/builders/in/${c.citySlug}/`} class="text-accent font-semibold no-underline hover:underline" data-directory-event="Directory City Click" data-page-type="builder" data-city={c.citySlug} data-builder={builder.slug} data-placement="coverage">home builders in {c.cityName}</a></>))}.</p>
+			</section>
+		)}
+
 		{communities.length > 0 && (
 			<section class="mb-16">
 				<h2 class="font-display text-2xl font-bold text-primary mb-6">{builder.name} communities around Austin</h2>
@@ -146,7 +165,7 @@ const COMPARISONS: Record<string, { slug: string; label: string }> = {
 						<a href={`/new-construction/communities/${c.slug}/`} class="block bg-surface border border-border rounded-xl p-6 no-underline hover:border-accent transition-colors group">
 							<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
 								<h3 class="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors">{c.name}</h3>
-								<span class="text-accent font-bold text-sm">{priceRangeLabel(c)}</span>
+								<span class="text-accent font-bold text-sm">{communityPriceLabel(c)}</span>
 							</div>
 							<p class="text-sm text-text-muted">{c.city} &middot; {c.schoolDistrict}</p>
 						</a>
@@ -249,4 +268,5 @@ const COMPARISONS: Record<string, { slug: string; label: string }> = {
 
 		<p class="text-xs text-text-muted text-center mt-10">Review updated {updatedLabel}; offers verified {offersLabel}. Builder pricing, incentives and contract terms change frequently — confirm current terms before making decisions.</p>
 	</div>
+	<DirectoryTracking />
 </BaseLayout>

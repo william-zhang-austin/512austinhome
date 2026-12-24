@@ -1,0 +1,19 @@
+---
+// The first-visit reminder and the plain statement of how William is paid.
+// No commission figures, no bonus terms, no promise that representation is always free.
+import { BROKERAGE } from '../../consts';
+
+interface Props {
+	pageType: 'hub' | 'city' | 'builder';
+	citySlug?: string;
+	cityName?: string;
+	/** Anchor the "plan my first visit" link jumps to. City pages have #schedule; the hub only has #contact. */
+	target?: string;
+}
+const { pageType, citySlug, cityName, target = '#schedule' } = Astro.props;
+---
+
+<aside class="bg-accent-light rounded-xl p-5 mb-12 border-l-4 border-accent">
+	<p class="text-sm text-primary leading-relaxed mb-2"><strong>Planning to visit a model home{cityName ? ` in ${cityName}` : ''}? Contact me first.</strong> Some builders will not recognize your buyer's agent if you visit before the agent has registered you. It takes one text. <a href={target} class="text-accent font-semibold no-underline hover:underline" data-directory-event="Directory Tour Request" data-page-type={pageType} data-city={citySlug} data-placement="first-visit">Plan my first visit with William</a></p>
+	<p class="text-xs text-text-muted leading-relaxed"><strong class="text-primary">How I'm paid.</strong> I represent buyers through {BROKERAGE}. Before we tour, I explain in writing how I'm paid, what the builder is offering toward representation and whether you would owe anything. My builder comparisons are independent, and no builder pays to appear here.</p>
+</aside>

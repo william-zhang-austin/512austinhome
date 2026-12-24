@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SchemaMarkup from '../../../components/SchemaMarkup.astro';
 import TidyCalEmbed from '../../../components/TidyCalEmbed.astro';
 import { COMMUNITIES, communitiesByCity, priceRangeLabel, sqftRangeLabel, bedsLabel } from '../../../data/communities';
+import { communityPriceLabel } from '../../../lib/builder-directory';
 import { PHONE } from '../../../consts';
 
 const pflugerville = communitiesByCity('Pflugerville');
@@ -84,7 +85,7 @@ const description = 'Current new construction home communities across the Austin
 							<h3 class="font-display text-xl font-bold text-primary mb-1 group-hover:text-accent transition-colors">{c.name}</h3>
 							<p class="text-sm text-text-muted mb-3">{c.tagline}</p>
 							<div class="flex flex-wrap gap-2 mb-4">
-								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{priceRangeLabel(c)}</span>
+								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{communityPriceLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{bedsLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{sqftRangeLabel(c)}</span>
 							</div>
@@ -124,7 +125,7 @@ const description = 'Current new construction home communities across the Austin
 							<h3 class="font-display text-xl font-bold text-primary mb-1 group-hover:text-accent transition-colors">{c.name}</h3>
 							<p class="text-sm text-text-muted mb-3">{c.tagline}</p>
 							<div class="flex flex-wrap gap-2 mb-4">
-								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{priceRangeLabel(c)}</span>
+								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{communityPriceLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{bedsLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{sqftRangeLabel(c)}</span>
 							</div>
@@ -164,7 +165,7 @@ const description = 'Current new construction home communities across the Austin
 							<h3 class="font-display text-xl font-bold text-primary mb-1 group-hover:text-accent transition-colors">{c.name}</h3>
 							<p class="text-sm text-text-muted mb-3">{c.tagline}</p>
 							<div class="flex flex-wrap gap-2 mb-4">
-								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{priceRangeLabel(c)}</span>
+								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{communityPriceLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{bedsLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{sqftRangeLabel(c)}</span>
 							</div>
@@ -204,7 +205,7 @@ const description = 'Current new construction home communities across the Austin
 							<h3 class="font-display text-xl font-bold text-primary mb-1 group-hover:text-accent transition-colors">{c.name}</h3>
 							<p class="text-sm text-text-muted mb-3">{c.tagline}</p>
 							<div class="flex flex-wrap gap-2 mb-4">
-								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{priceRangeLabel(c)}</span>
+								<span class="text-xs bg-accent-light text-accent px-2.5 py-1 rounded-full font-semibold">{communityPriceLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{bedsLabel(c)}</span>
 								<span class="text-xs bg-warm-dark text-text-muted px-2.5 py-1 rounded-full">{sqftRangeLabel(c)}</span>
 							</div>
@@ -227,7 +228,7 @@ const description = 'Current new construction home communities across the Austin
 							<h3 class="font-display text-lg font-bold text-primary mb-3">{city}</h3>
 							<ul class="space-y-2 list-none pl-0">
 								{list.map((c) => (
-									<li class="text-sm"><a href={`/new-construction/communities/${c.slug}/`} class="text-accent font-semibold no-underline hover:underline">{c.name}</a> <span class="text-text-muted">· {c.builder} · {priceRangeLabel(c)}</span></li>
+									<li class="text-sm"><a href={`/new-construction/communities/${c.slug}/`} class="text-accent font-semibold no-underline hover:underline">{c.name}</a> <span class="text-text-muted">· {c.builder} · {communityPriceLabel(c)}</span></li>
 								))}
 							</ul>
 						</div>

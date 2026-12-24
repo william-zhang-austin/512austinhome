@@ -32,6 +32,9 @@ function clean(s, max = 200) {
 
 // Pull the builder or city out of the page path, for a tag William can filter on.
 function pageTag(path = '') {
+	// Builder directory city pages: /builders/in/leander/ -> "Builder Directory: leander"
+	const city = path.match(/^\/builders\/in\/([a-z0-9-]+)\//);
+	if (city) return `Builder Directory: ${city[1]}`;
 	const m = path.match(/^\/(builders|incentives|deals|new-construction|compare|guides)\/([^/]+)\//);
 	return m ? `${m[1]}: ${m[2]}` : '';
 }

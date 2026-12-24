@@ -1,0 +1,64 @@
+---
+// The matched-plan comparison: the same floor plan name, advertised by the same
+// builder, at different starting prices in different communities. The dollar gap is
+// computed from the rows, so it disappears on its own when either row goes stale.
+import type { ComparisonResult } from '../../data/builder-directory/types';
+import { builderName, communityHref, money } from '../../lib/builder-directory';
+
+interface Props {
+	result: ComparisonResult;
+	pageType: 'hub' | 'city' | 'builder';
+	headingLevel?: 'h2' | 'h3';
+}
+const { result, pageType, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+const builder = builderName(result.low.rel.builderSlug);
+const possessive = builder.endsWith('s') ? `${builder}'` : `${builder}'s`;
+// Label the row by the plan's own collection, not the community's full collection list.
+const place = (rel: { communityName: string }, plan: { collection?: string }) => (plan.collection ? `${rel.communityName}, ${plan.collection}` : rel.communityName);
+---
+
+<section class="mb-16" id="comparison">
+	<H class="font-display text-2xl font-bold text-primary mb-3">{result.spec.headline(result)}</H>
+	<p class="text-text-muted text-sm leading-relaxed mb-5">{result.spec.explanation(result)}</p>
+
+	<div class="bg-surface border border-border rounded-xl overflow-x-auto mb-5">
+		<table class="w-full text-sm text-left border-collapse">
+			<caption class="sr-only">{builder} {result.spec.planName} plan, advertised starting price by community, checked {result.verifiedLabel}</caption>
+			<thead>
+				<tr class="bg-warm-dark text-text-muted text-xs uppercase tracking-wide">
+					<th scope="col" class="px-4 py-3 font-semibold">Community</th>
+					<th scope="col" class="px-4 py-3 font-semibold">Floor plan</th>
+					<th scope="col" class="px-4 py-3 font-semibold">Size as published</th>
+					<th scope="col" class="px-4 py-3 font-semibold text-right">Advertised starting price</th>
+				</tr>
+			</thead>
+			<tbody>
+				{result.rows.map(({ rel, plan }) => {
+					const guide = communityHref(rel);
+					return (
+						<tr class="border-t border-border align-top">
+							<th scope="row" class="px-4 py-3 font-display font-bold text-primary">
+								{guide ? <a href={guide} class="text-accent no-underline hover:underline" data-directory-event="Directory Community Click" data-page-type={pageType} data-community={rel.communitySlug} data-builder={rel.builderSlug} data-city={rel.citySlug} data-placement="comparison">{place(rel, plan)}</a> : place(rel, plan)}
+								<span class="block text-xs font-normal text-text-muted">{rel.locationAsPublished}</span>
+							</th>
+							<td class="px-4 py-3 text-primary">{builder} {plan.name}</td>
+							<td class="px-4 py-3 text-text-muted">{[plan.sqft, plan.beds, plan.baths].filter(Boolean).join(' · ') || 'not published by the builder'}</td>
+							<td class="px-4 py-3 text-right font-bold text-primary whitespace-nowrap">{plan.price.published}</td>
+						</tr>
+					);
+				})}
+				<tr class="border-t border-border bg-accent-light">
+					<th scope="row" colspan="3" class="px-4 py-3 font-semibold text-primary">Difference between the lowest and highest</th>
+					<td class="px-4 py-3 text-right font-bold text-primary whitespace-nowrap">{money(result.difference)}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<p class="text-xs text-text-muted mb-5">Advertised starting prices on {possessive} own community pages, read {result.verifiedLabel}. A starting price leaves out the lot premium, options and design selections, so it is a way to narrow a search and never a quote.</p>
+
+	<div class="bg-accent-light rounded-xl p-5 border-l-4 border-accent">
+		<p class="text-sm text-primary leading-relaxed"><strong>What I would ask before choosing.</strong> {result.spec.buyerQuestion}</p>
+	</div>
+</section>

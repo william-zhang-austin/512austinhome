@@ -9,7 +9,9 @@ import { PHONE, SITE_URL, TIDYCAL_URL } from '../../../consts';
 import { CITIES } from '../../../data/cities';
 import { videoUploadDate } from '../../../data/video-dates';
 import { matchBuilder, BUILDERS, builderMentioned } from '../../../data/builders';
-import { offersForBuilder, OFFERS_AS_OF } from '../../../data/current-offers';
+import { offerAppliesToCommunity, offersForBuilder, OFFERS_AS_OF } from '../../../data/current-offers';
+import CommunityVerified from '../../../components/directory/CommunityVerified.astro';
+import { citySlugOf, verifiedCommunityPrice } from '../../../lib/builder-directory';
 
 export async function getStaticPaths() {
 	return COMMUNITIES.map((c) => ({
@@ -26,7 +28,13 @@ const { community: c } = Astro.props;
 
 // Dated, written builder offers for the builders at this community (src/data/current-offers.ts).
 // Replaces the old free-text `incentives` note, which could not expire.
-const communityOffers = BUILDERS.filter((b) => builderMentioned(c.builder, b)).flatMap((b) => offersForBuilder(b.slug).map((o) => ({ ...o, builderName: b.name })));
+// An offer the builder scoped to other cities or communities is left out (scope in current-offers.ts).
+const communityOffers = BUILDERS.filter((b) => builderMentioned(c.builder, b)).flatMap((b) => offersForBuilder(b.slug).filter((o) => offerAppliesToCommunity(o, citySlugOf(c.city), c.slug)).map((o) => ({ ...o, builderName: b.name })));
+
+// Builder directory: when a builder's own page was read recently, its published starting
+// price replaces the stored band everywhere on this page, so the page cannot print two prices.
+const verified = verifiedCommunityPrice(c.slug);
+const priceLabel = verified?.label ?? priceRangeLabel(c);
 const offersAsOfLabel = new Date(`${OFFERS_AS_OF}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 // Context is derived from the city and builder records rather than duplicated
@@ -36,7 +44,9 @@ const city = CITIES.find((x) => x.name === c.city);
 const builder = matchBuilder(c.builder);
 
 const shortAnswer = [
-	`${c.name} is a new-construction community by ${c.builder} in ${c.city}, Texas, with homes from ${priceRangeLabel(c)} across ${c.sqftMin.toLocaleString()} to ${c.sqftMax.toLocaleString()} square feet and ${bedsLabel(c)}.`,
+	verified
+		? `${c.name} is a new-construction community by ${c.builder} in ${c.city}, Texas. The lowest builder-published starting price there ${verified.phrase} (${verified.builder}, checked ${verified.checked}), with homes across ${c.sqftMin.toLocaleString()} to ${c.sqftMax.toLocaleString()} square feet and ${bedsLabel(c)}.`
+		: `${c.name} is a new-construction community by ${c.builder} in ${c.city}, Texas, with homes from ${priceRangeLabel(c)} across ${c.sqftMin.toLocaleString()} to ${c.sqftMax.toLocaleString()} square feet and ${bedsLabel(c)}.`,
 	`It is zoned to ${c.schoolDistrict}.`,
 	c.mud ? 'The community sits in a special district, so the effective property tax rate is above the county rate.' : '',
 	city ? `${c.city} is ${city.commuteToDowntown} from downtown Austin.` : '',
@@ -48,7 +58,9 @@ const shortAnswer = [
 const faqs = [
 	{
 		question: `How much do homes cost at ${c.name}?`,
-		answer: `Homes at ${c.name} run ${priceRangeLabel(c)} from ${c.builder}, across ${c.sqftMin.toLocaleString()} to ${c.sqftMax.toLocaleString()} square feet with ${bedsLabel(c)}. Builder pricing moves with incentives and inventory, so treat this as the band rather than a current quote, and ask for what is actually on the table for a specific home.`,
+		answer: verified
+			? `The lowest builder-published starting price at ${c.name} ${verified.phrase} (${verified.builder}, checked ${verified.checked}). Homes there run ${c.sqftMin.toLocaleString()} to ${c.sqftMax.toLocaleString()} square feet with ${bedsLabel(c)}. A starting price is before the lot premium, options and design selections, and builder pricing moves with incentives and inventory, so ask for what is actually on the table for a specific home.`
+			: `Homes at ${c.name} run ${priceRangeLabel(c)} from ${c.builder}, across ${c.sqftMin.toLocaleString()} to ${c.sqftMax.toLocaleString()} square feet with ${bedsLabel(c)}. Builder pricing moves with incentives and inventory, so treat this as the band rather than a current quote, and ask for what is actually on the table for a specific home.`,
 	},
 	{
 		question: `What school district is ${c.name} in?`,
@@ -72,7 +84,7 @@ const faqs = [
 const builderCount = c.builder.split(/,|&| and /).filter((x) => x.trim()).length;
 const builderLabel = /various/i.test(c.builder) || builderCount > 1 ? 'Multiple Builders' : c.builder;
 const title = [`${c.name}, ${c.city} TX: New Homes by ${builderLabel}`, `${c.name}, ${c.city} TX: New Construction Homes`, `${c.name} New Homes, ${c.city} TX`].find((t) => t.length <= 60) ?? `${c.name} New Homes, ${c.city} TX`;
-const description = `${c.name} by ${c.builder} in ${c.city}, Texas. ${priceRangeLabel(c)}, ${c.sqftMin.toLocaleString()}–${c.sqftMax.toLocaleString()} sqft, ${c.schoolDistrict}. ${c.tagline}`;
+const description = `${c.name} by ${c.builder} in ${c.city}, Texas. ${priceLabel}, ${c.sqftMin.toLocaleString()}–${c.sqftMax.toLocaleString()} sqft, ${c.schoolDistrict}. ${c.tagline}`;
 const canonical = `${SITE_URL}/new-construction/communities/${c.slug}/`;
 
 const residenceSchema = {
@@ -85,7 +97,6 @@ const residenceSchema = {
 		"addressLocality": c.city,
 		"addressRegion": "TX",
 		"addressCountry": "US",
-		...(c.address && { "streetAddress": c.address }),
 	},
 	...(c.heroImage && c.heroImage.startsWith('http') && { "image": c.heroImage }),
 	"numberOfBedrooms": { "@type": "QuantitativeValue", "minValue": c.bedsMin, "maxValue": c.bedsMax },
@@ -94,8 +105,8 @@ const residenceSchema = {
 	"offers": {
 		"@type": "Offer",
 		"priceCurrency": "USD",
-		"lowPrice": c.priceFrom,
-		...(c.priceTo && { "highPrice": c.priceTo }),
+		"lowPrice": verified?.sortAmount ?? c.priceFrom,
+		...(!verified && c.priceTo && { "highPrice": c.priceTo }),
 		"availability": "https://schema.org/InStock",
 		"seller": { "@type": "Organization", "name": c.builder },
 	},
@@ -181,7 +192,8 @@ const videoLdString = videoSchema ? JSON.stringify(videoSchema) : null;
 		<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
 			<div class="bg-surface border border-border rounded-xl p-4">
 				<p class="text-xs uppercase tracking-wider text-text-muted mb-1">Price</p>
-				<p class="text-lg font-bold text-primary">{priceRangeLabel(c)}</p>
+				<p class="text-lg font-bold text-primary">{priceLabel}</p>
+				{verified && <p class="text-xs text-text-muted">builder-published, checked {verified.checked}</p>}
 			</div>
 			<div class="bg-surface border border-border rounded-xl p-4">
 				<p class="text-xs uppercase tracking-wider text-text-muted mb-1">Size</p>
@@ -198,6 +210,9 @@ const videoLdString = videoSchema ? JSON.stringify(videoSchema) : null;
 				<p class="text-sm font-bold text-primary leading-tight">{c.schoolDistrict}</p>
 			</div>
 		</div>
+
+		<!-- Builder directory: what each builder publishes today, with the date it was checked -->
+		<CommunityVerified communitySlug={c.slug} />
 
 		<!-- Builder offers: dated, from writing, expire on their own -->
 		<div class="bg-accent-light rounded-2xl p-6 mb-10 border-l-4 border-accent">
@@ -274,12 +289,6 @@ const videoLdString = videoSchema ? JSON.stringify(videoSchema) : null;
 					<dt class="text-text-muted text-xs uppercase tracking-wider mb-1">Location</dt>
 					<dd class="text-primary font-semibold">{c.city}, TX</dd>
 				</div>
-				{c.address && (
-					<div class="sm:col-span-2">
-						<dt class="text-text-muted text-xs uppercase tracking-wider mb-1">Sales Office</dt>
-						<dd class="text-primary font-semibold">{c.address}</dd>
-					</div>
-				)}
 				{c.garage && (
 					<div>
 						<dt class="text-text-muted text-xs uppercase tracking-wider mb-1">Garage</dt>
