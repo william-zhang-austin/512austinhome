@@ -151,7 +151,7 @@ export const CITIES: CityData[] = [
 		caseFor: [
 			'Leander ISD, which is the strongest draw here and the main reason families choose this corridor over the I-35 suburbs.',
 			'A wide new-construction price range, with builder-published starting prices from the $390s to over $1 million in December 2026, so the district is reachable at several budgets.',
-			'US-183A is a genuinely fast commute to the northwest tech campuses, and it is a toll road rather than a reconstruction zone.',
+			'US-183A is a genuinely fast commute to the northwest tech campuses, with frontage road construction under way on the Cedar Park stretch.',
 			'Hill Country terrain and tree cover in the western communities, which most north-metro suburbs do not have.',
 			'A CapMetro Red Line station, which is a real alternative for downtown commuters.',
 		],
@@ -617,9 +617,9 @@ export const CITIES: CityData[] = [
 		seoDescription: 'Cedar Park is mostly built out, so few new home communities are left, from $370K to $1.4M+. Compare each one, Leander ISD schools and MUD taxes.',
 		shortAnswer: 'Cedar Park is an established northwest suburb on the US-183A toll corridor, zoned mainly to Leander ISD and close to Apple\'s Parmer Lane campus. It is largely built out, so new construction is extremely limited, with only a handful of active communities as of 2026. Most inventory is resale, in mature neighborhoods with existing amenities and a known tax history. It prices above Leander for comparable square footage, and a larger share of homes sit outside a MUD.',
 		taxNotes: 'Because Cedar Park is largely built out, many homes sit in established neighborhoods outside a Municipal Utility District, and the effective tax rate is often lower than a new build in a young Leander MUD one exit north. That difference is frequently large enough to reverse the apparent price advantage of the newer suburb on a monthly basis. Verify by address, since the few newer communities here do carry special districts.',
-		commuteNotes: 'Downtown Austin is 25 to 35 minutes, and as with Leander most buyers here are not commuting downtown. Apple\'s Parmer Lane campus is 15 to 20 minutes via US-183A or Parmer Lane itself, which is the shortest commute of any suburb to that campus. The toll corridor is fast and is not under reconstruction, which distinguishes it from the I-35 suburbs.',
+		commuteNotes: 'Downtown Austin is 25 to 35 minutes, and as with Leander most buyers here are not commuting downtown. Apple\'s Parmer Lane campus is 15 to 20 minutes via US-183A or Parmer Lane itself, which is the shortest commute of any suburb to that campus. The toll corridor is fast. TxDOT is building frontage roads beside US-183A from RM 1431 to Avery Ranch Boulevard and expects construction impacts into 2029, but the toll lanes themselves are not being rebuilt the way I-35 is.',
 		caseFor: [
-			'The shortest suburban commute to Apple and the northwest tech corridor, on a toll road rather than a reconstruction zone.',
+			'The shortest suburban commute to Apple and the northwest tech corridor, on the US-183A toll road.',
 			'Leander ISD without the newness: established schools with a track record rather than campuses still filling.',
 			'Mature neighborhoods with real tree cover, existing retail, healthcare and amenities.',
 			'A known tax history rather than a first-year assessment on unimproved land, and often no MUD at all.',
