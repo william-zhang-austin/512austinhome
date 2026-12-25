@@ -11,5 +11,7 @@ const { date } = Astro.props;
 		year: 'numeric',
 		month: 'long',
 		day: 'numeric',
+		// Frontmatter dates are UTC midnight; without this a Central-time build prints the day before.
+		timeZone: 'UTC',
 	})}
 </time>
