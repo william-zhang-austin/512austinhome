@@ -83,7 +83,7 @@ export const COMMUNITIES: Community[] = [
 	{
 		slug: 'grove-at-blackhawk',
 		name: 'The Grove at Blackhawk',
-		builder: 'Chesmar Homes',
+		builder: 'Coventry Homes, Chesmar Homes, GFO Home',
 		city: 'Pflugerville',
 		cityUrl: '/neighborhoods/pflugerville/',
 		address: '19501 Helens Catch Dr, Pflugerville, TX 78660',
@@ -106,10 +106,10 @@ export const COMMUNITIES: Community[] = [
 		],
 		tagline: 'The newest section of Pflugerville\'s original master-planned community.',
 		summary:
-			'The Grove is the newest phase of Blackhawk, Pflugerville\'s flagship master-planned community. If you\'ve already decided you want Blackhawk\'s amenities — and they\'re genuinely excellent, anchored by an 8-lane Olympic pool and a lagoon pool — this is the only way to get them in a new build. Chesmar is a Texas-focused builder with 16 floor plans here, ranging from 1,931 to 3,033 sqft, and the community sits minutes from Tesla, Dell, and Samsung.',
+			'The Grove is the newest phase of Blackhawk, Pflugerville\'s flagship master-planned community. If you\'ve already decided you want Blackhawk\'s amenities, which are genuinely excellent and anchored by an 8-lane Olympic pool and a lagoon pool, this is the newest section to get them in a new build. Three builders sell here on their own pages: Chesmar Homes, Coventry Homes and GFO Home. The community sits minutes from Tesla, Dell, and Samsung.',
 		highlights: [
 			'Access to full Blackhawk amenity package (pools, trails, clubhouse)',
-			'16 floor plans — widest selection in the area',
+			'Three builders to compare in one section',
 			'Minutes from Tesla Gigafactory, Dell, and Samsung Taylor',
 			'Both 1- and 2-story options',
 			'Recently reduced pricing on select inventory',
@@ -119,12 +119,12 @@ export const COMMUNITIES: Community[] = [
 			'Larger homes approach $750K — this is mid-market, not entry-level',
 			'Blackhawk HOA fees on top of community amenity fees — ask for the full breakdown',
 		],
-		updatedDate: '2026-04-13',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'trails-at-carmel',
 		name: 'The Trails at Carmel',
-		builder: 'Ashton Woods',
+		builder: 'Ashton Woods, Starlight Homes',
 		city: 'Pflugerville',
 		cityUrl: '/neighborhoods/pflugerville/',
 		address: '17621 Carmel Rancho Avenue, Pflugerville, TX 78660',
@@ -140,11 +140,11 @@ export const COMMUNITIES: Community[] = [
 		amenities: ['Future community pool', 'Future playscape'],
 		homeTypes: ['Single family'],
 		heroImage: 'https://awh.widen.net/content/hwfmf8abzc/jpeg/AUS_LC70_Avalon_FAM1.jpg?w=1920&h=1080&crop=yes&quality=80',
-		tagline: 'The widest price range in Pflugerville — $350K to $700K under one builder.',
+		tagline: 'The widest price range in Pflugerville, from the $310s to the $700s across two builders.',
 		summary:
-			'Carmel is a newer Ashton Woods community in east Pflugerville that covers the widest price band in the area — you can get a 1,512 sqft starter for $350K or a 4,000 sqft family home for $700K, all in the same neighborhood. The community is still early (models coming in late spring, amenities on the way), which means pricing is more flexible than established sections. Weiss High School zoning is a selling point for families.',
+			'Carmel is a newer Ashton Woods community in east Pflugerville that covers the widest price band in the area: you can get a 1,512 sqft starter for $350K or a 4,000 sqft family home for $700K, all in the same neighborhood. Ashton Woods has models open, and Starlight Homes, its entry-level brand, sells here too. Weiss High School zoning is a selling point for families.',
 		highlights: [
-			'Widest price range in Pflugerville — $350K to $705K',
+			'Widest price range in Pflugerville, with Starlight Homes starting below Ashton Woods',
 			'Ashton Woods has strong design credibility and a quality reputation',
 			'Weiss HS zoning — one of Pflugerville ISD\'s better high schools',
 			'Early-phase community means better lot selection and price flexibility',
@@ -155,7 +155,7 @@ export const COMMUNITIES: Community[] = [
 			'Early sections may have active construction for 1–2 years',
 			'Ashton Woods base-level finishes are modest — budget for design center upgrades',
 		],
-		updatedDate: '2026-04-13',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'meadowlark-preserve',
@@ -176,22 +176,22 @@ export const COMMUNITIES: Community[] = [
 		schoolDistrict: 'Pflugerville ISD',
 		amenities: ['Trails', 'Lake', 'Amenity center', 'Community pool', 'Playground'],
 		homeTypes: ['Single family — alley and front-load'],
-		tagline: 'The most affordable new construction in Pflugerville — from the $290s.',
+		tagline: 'Lennar\'s entry-priced Pflugerville community, with four collections from the $290s.',
 		summary:
-			'Meadowlark Preserve is a 98-acre master-planned community in east Pflugerville and is currently the entry-level price point for new construction in the entire Austin metro that isn\'t in Kyle or Hutto. Lennar is running both the Lonestar and Claremont collections here, and with 375 homes planned at buildout plus 25 acres of parks and open space, this is a real neighborhood — not a subdivision. Three miles from the 3.8M sqft Amazon fulfillment center, which is already a hiring anchor for the area.',
+			'Meadowlark Preserve is a 98-acre master-planned community in east Pflugerville and is one of the lower-priced places to buy new construction in the city. Lennar sells four collections here (Lonestar, Claremont, Coastline and Highlands), and with 375 homes planned at buildout plus 25 acres of parks and open space, this is a real neighborhood, not a subdivision. Three miles from the 3.8M sqft Amazon fulfillment center, which is already a hiring anchor for the area.',
 		highlights: [
-			'Starting in the high $290s — rare for new construction in Pflugerville',
+			'Starting prices from the $290s on Lennar\'s own page',
 			'Lennar "Everything\'s Included" pricing — fewer surprises at the design center',
 			'25 acres of parks and open space in a 98-acre community',
 			'Both alley and front-load home layouts',
 			'Three miles from Amazon fulfillment center (1,000+ jobs)',
 		],
 		watchOuts: [
-			'Homes under 1,500 sqft — these are compact starter homes, not family sizes',
+			'The lowest starting prices are for the smallest plans, so compare the plan size before the price',
 			'Community is in active build-out — expect construction traffic for 1–2 years',
 			'Lennar\'s "Everything\'s Included" means fewer customization options',
 		],
-		updatedDate: '2026-04-13',
+		updatedDate: '2026-12-24',
 	},
 
 	// ---------- LEANDER ----------
@@ -600,7 +600,7 @@ export const COMMUNITIES: Community[] = [
 	{
 		slug: 'sauls-ranch',
 		name: 'Saul\'s Ranch',
-		builder: 'MileStone Homes, Coventry Homes',
+		builder: 'MileStone Community Builders, Coventry Homes',
 		city: 'Round Rock',
 		cityUrl: '/neighborhoods/round-rock/',
 		priceFrom: 420000,
@@ -619,7 +619,7 @@ export const COMMUNITIES: Community[] = [
 		youtubeId: 'cWEARUkPXu4',
 		tagline: 'Zoned to the best high school in Round Rock ISD — two builders competing for your business.',
 		summary:
-			'Saul\'s Ranch is positioned to serve buyers who have done their school research and landed on Round Rock ISD\'s top high school as a priority. MileStone Homes and Coventry Homes both build here, which creates the kind of builder competition that benefits buyers — you can pit floor plans and incentives against each other before signing. Both builders produce quality product in the mid-$400s to low-$600s range. Round Rock\'s job base — Dell, Apple, tech corridor — is well within commuting distance, and the community sits in a part of Round Rock that is mostly built-out, meaning you\'re not surrounded by construction for years.',
+			'Saul\'s Ranch is positioned to serve buyers who have done their school research and landed on Round Rock ISD\'s top high school as a priority. MileStone Homes and Coventry Homes both build here, which creates the kind of builder competition that benefits buyers: you can pit floor plans and incentives against each other before signing. On their own pages, MileStone\'s lowest floor plan starts in the $790s and Coventry starts at $811,990. Coventry describes its part as final opportunities. Round Rock\'s job base (Dell, Apple, tech corridor) is well within commuting distance, and the community sits in a part of Round Rock that is mostly built-out, meaning you\'re not surrounded by construction for years.',
 		highlights: [
 			'Zoned to the top-rated high school in Round Rock ISD',
 			'Two builders compete — use that leverage',
@@ -633,7 +633,7 @@ export const COMMUNITIES: Community[] = [
 			'Round Rock ISD attendance boundaries shift — confirm current high school zoning in writing',
 			'MileStone is a regional builder; verify warranty terms and customer service track record',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 
 	// ---------- LEANDER (additional) ----------
@@ -775,13 +775,13 @@ export const COMMUNITIES: Community[] = [
 		homeTypes: ['Single family'],
 		heroImage: 'https://i.ytimg.com/vi/xS-kJfwZBp8/maxresdefault.jpg',
 		youtubeId: 'xS-kJfwZBp8',
-		tagline: 'Most affordable Meritage community in Pflugerville — from the $310s.',
+		tagline: 'Meritage Homes in Pflugerville, with its energy-efficiency package standard.',
 		summary:
-			'Lakeside Meadows is where Meritage Homes parks their most affordable Pflugerville product. Starting in the $310s, it undercuts most new construction in Pflugerville while staying in Pflugerville ISD and close to the Toll 130 tech corridor. Meritage\'s energy-efficiency package — spray foam insulation, tankless water heater, low-E windows — is standard here, not an upgrade, which materially lowers utility bills. The lake adjacency provides some greenspace that is rare at this price point in Pflugerville.',
+			'Lakeside Meadows is one of two Meritage Homes communities in Pflugerville. Meritage\'s other community here, Pfennig Place, starts lower. Lakeside Meadows sits in Pflugerville ISD and close to the Toll 130 tech corridor. Meritage\'s energy-efficiency package (spray foam insulation, tankless water heater, low-E windows) is standard here, not an upgrade, which materially lowers utility bills. The lake adjacency provides some greenspace that is rare at this price point in Pflugerville.',
 		highlights: [
-			'Most affordable Meritage new construction in Pflugerville',
+			'Meritage Homes community with a model home open',
 			'Meritage energy-efficiency package standard — real monthly savings',
-			'Greenspace and lake proximity at entry-level pricing',
+			'Greenspace and lake proximity',
 			'Quick Toll 130 access to Samsung, Tesla, and Dell',
 			'Pflugerville ISD — improving district with multiple elementary options',
 		],
@@ -791,13 +791,13 @@ export const COMMUNITIES: Community[] = [
 			'Confirm MUD tax rate and its sunset date before signing',
 			'Active construction in surrounding Pflugerville means traffic management is ongoing',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 	{
 		// TODO: confirm current numbers — Preserve at Lakeside Meadows is a distinct section; pricing varies from main Lakeside Meadows community
 		slug: 'preserve-at-lakeside-meadows',
 		name: 'Preserve at Lakeside Meadows',
-		builder: 'Meritage Homes',
+		builder: 'DRB Homes',
 		city: 'Pflugerville',
 		cityUrl: '/neighborhoods/pflugerville/',
 		priceFrom: 370000,
@@ -814,13 +814,13 @@ export const COMMUNITIES: Community[] = [
 		homeTypes: ['Single family'],
 		heroImage: 'https://i.ytimg.com/vi/YvAB4Z8avwQ/maxresdefault.jpg',
 		youtubeId: 'YvAB4Z8avwQ',
-		tagline: 'The step-up section of Lakeside Meadows — larger homes, greenbelt lots.',
+		tagline: 'DRB Homes beside Lakeside Meadows, with larger homes and greenbelt lots.',
 		summary:
-			'Preserve at Lakeside Meadows is a separate section of the broader Lakeside Meadows area, built with a step-up buyer in mind. Homes are larger, lots back up to preserve greenbelt, and pricing reflects that premium over the base Lakeside Meadows community. Still Meritage, so you get the same energy-efficiency package standard. For buyers choosing between these two adjacent communities, the decision usually comes down to whether the greenbelt premium is worth it — and if you can get a lot backing the preserve, it often is.',
+			'Preserve at Lakeside Meadows is a separate section of the broader Lakeside Meadows area, built with a step-up buyer in mind. Homes are larger, lots back up to preserve greenbelt, and pricing reflects that premium over the base Lakeside Meadows community. The builder selling here on its own page is DRB Homes, a different builder from Meritage next door. For buyers choosing between these two adjacent communities, the decision usually comes down to whether the greenbelt premium is worth it. If you can get a lot backing the preserve, it often is.',
 		highlights: [
 			'Greenbelt and preserve lots available — a meaningful lifestyle upgrade',
 			'Larger floor plans than base Lakeside Meadows section',
-			'Meritage energy-efficiency package standard throughout',
+			'Six DRB Homes floor plans, from 1,850 to 3,400 sq ft',
 			'3-car garage options on larger plans',
 			'Pflugerville ISD with Toll 130 access to tech employers',
 		],
@@ -830,7 +830,7 @@ export const COMMUNITIES: Community[] = [
 			'Confirm which section your home is in; HOA and tax structures can differ between sections',
 			'MUD taxes are real in Pflugerville — get a full year-2 tax estimate',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 	{
 		// TODO: confirm current numbers — Kuempel Estates pricing and available floor plans change with builder incentive cycles
@@ -914,7 +914,7 @@ export const COMMUNITIES: Community[] = [
 		// TODO: confirm current numbers and builder — Edgebrooke is a smaller Pflugerville community; verify builder identity
 		slug: 'edgebrooke',
 		name: 'Edgebrooke',
-		builder: 'Various builders',
+		builder: 'Brohn Homes',
 		city: 'Pflugerville',
 		cityUrl: '/neighborhoods/pflugerville/',
 		priceFrom: 320000,
@@ -942,17 +942,17 @@ export const COMMUNITIES: Community[] = [
 			'Standard Pflugerville location with solid resale liquidity',
 		],
 		watchOuts: [
-			'Verify builder identity — not confirmed at time of filming',
+			'Brohn Homes sells two series here, 30 ft patio homes and 40 ft homes, at different starting prices',
 			'Aggressive incentives can mask inflated base prices — get an independent appraisal',
 			'Read the full incentive terms: deferred payment plans can have balloon provisions',
 			'Confirm total year-2 tax load including MUD before signing',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 	{
 		slug: 'enclave-at-cele',
 		name: 'Enclave at Cele',
-		builder: 'GFO Homes',
+		builder: 'GFO Home',
 		city: 'Pflugerville',
 		cityUrl: '/neighborhoods/pflugerville/',
 		priceFrom: 380000,
@@ -969,11 +969,11 @@ export const COMMUNITIES: Community[] = [
 		homeTypes: ['Single family'],
 		heroImage: 'https://i.ytimg.com/vi/n4AH-9LFVVg/maxresdefault.jpg',
 		youtubeId: 'n4AH-9LFVVg',
-		tagline: 'GFO Homes\' "affordable luxury" play in Pflugerville — elevated finishes at a sub-$530K ceiling.',
+		tagline: 'GFO Home\'s Cele Road community in Pflugerville, with plans from the $600s.',
 		summary:
-			'Enclave at Cele is GFO Homes\' Pflugerville community, positioned explicitly as affordable luxury — meaning you get finishes that read premium without crossing into the $600K+ tier. GFO Homes is a Texas-based builder with a growing reputation for better-than-production quality: real wood cabinetry, stone countertops, and thoughtful elevations are more standard than at Lennar or DR Horton at similar price points. The Cele Road corridor of Pflugerville has been developing steadily and sits with reasonable Toll 130 access.',
+			'Enclave at Cele is GFO Home\'s community on the Cele Road side of Pflugerville. Its Phase II plans start in the $600s on GFO\'s own page, which puts it above most new construction in the city. GFO Homes is a Texas-based builder with a growing reputation for better-than-production quality: real wood cabinetry, stone countertops, and thoughtful elevations are more standard than at Lennar or DR Horton at similar price points. The Cele Road corridor of Pflugerville has been developing steadily and sits with reasonable Toll 130 access.',
 		highlights: [
-			'GFO Homes "affordable luxury" positioning — above-average finishes at production pricing',
+			'Four and five bedroom plans from about 2,800 to 4,300 sq ft',
 			'Texas-based builder with strong finish quality track record',
 			'3-car garage options on larger plans',
 			'Pflugerville ISD and Toll 130 access to Samsung, Tesla, Dell',
@@ -985,7 +985,7 @@ export const COMMUNITIES: Community[] = [
 			'Pflugerville ISD, not Leander ISD — confirm this works for your school priorities',
 			'Confirm HOA and MUD tax rates — smaller communities sometimes have higher per-home costs',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 
 	// ---------- AUSTIN ----------
@@ -1033,13 +1033,13 @@ export const COMMUNITIES: Community[] = [
 		// TODO: confirm current numbers — Headwaters pricing and available collections shift regularly; confirm which Toll Brothers collections are active
 		slug: 'headwaters',
 		name: 'Headwaters',
-		builder: 'Toll Brothers',
+		builder: 'David Weekley Homes',
 		city: 'Dripping Springs',
 		cityUrl: '/neighborhoods/austin/',
-		priceFrom: 650000,
+		priceFrom: 622000,
 		priceTo: 1200000,
-		sqftMin: 2500,
-		sqftMax: 5000,
+		sqftMin: 2008,
+		sqftMax: 4784,
 		bedsMin: 3,
 		bedsMax: 6,
 		bathsMin: 2,
@@ -1059,23 +1059,23 @@ export const COMMUNITIES: Community[] = [
 		homeTypes: ['Single family — luxury'],
 		heroImage: 'https://i.ytimg.com/vi/AImlyNw-dPk/maxresdefault.jpg',
 		youtubeId: 'AImlyNw-dPk',
-		tagline: 'Toll Brothers luxury in the Hill Country — established master-plan with views and top schools.',
+		tagline: 'Established Hill Country master plan with views and Dripping Springs ISD, now sold by David Weekley Homes.',
 		summary:
-			'Headwaters is Toll Brothers\' flagship Dripping Springs community and one of the most established luxury master-plans on the west side of Austin. The Hill Country setting is real — most homesites have genuine hill and valley views, not just a sloping lot. Dripping Springs ISD is among the highest-performing districts in the Austin metro, which is the primary reason buyers tolerate the 30–40 minute drive from central Austin. Toll Brothers brings multiple collections here, ranging from the Regency 55+ series up through their estate-level builds. The community is mature enough that the amenity package is fully operational and the landscape is established.',
+			'Headwaters is one of the most established luxury master-plans on the west side of Austin. Toll Brothers built much of it, and its Headwaters page now says sold out. On builder pages checked December 24, 2026, David Weekley Homes is the builder selling here. The Hill Country setting is real: most homesites have genuine hill and valley views, not just a sloping lot. Dripping Springs ISD is among the highest-performing districts in the Austin metro, which is the primary reason buyers tolerate the 30 to 40 minute drive from central Austin. The community is mature enough that the amenity package is fully operational and the landscape is established.',
 		highlights: [
 			'Genuine Hill Country views on most homesites',
 			'Dripping Springs ISD — one of the top-performing districts in the Austin metro',
 			'Fully operational amenity package: pool, clubhouse, trails, tennis',
-			'Multiple Toll Brothers collections — broad range from $650K to $1.2M+',
+			'David Weekley Homes sells 50, 60 and 80 ft homesites here, from the $622s to $1.1 million and up',
 			'Established community with landscaping and infrastructure in place',
 		],
 		watchOuts: [
 			'30–40 minutes to central Austin even without traffic — this is a Hill Country lifestyle, not a commuter community',
-			'Toll Brothers base prices are the floor; design center and lot premiums can add $100K–$300K',
+			'Base prices are the floor; design center choices and lot premiums add to them, so ask for the full price on a specific homesite',
 			'Dripping Springs is strict on water utility — confirm water source and utility costs',
 			'HOA fees are meaningful given the amenity package — get the full annual cost',
 		],
-		updatedDate: '2026-04-14',
+		updatedDate: '2026-12-24',
 	},
 
 	// ---------- LEANDER (additional) ----------

@@ -56,7 +56,7 @@ const WATCHLIST = [
   '/new-construction/leander/',
   '/new-construction/cedar-park/',
   // Added 2026-12-24: Georgetown directory page ('/new-construction/georgetown/' is already above).
-  '/builders/in/georgetown/',
+  '/builders/in/georgetown/', '/builders/in/pflugerville/', '/builders/in/round-rock/', '/builders/in/hutto/', '/builders/in/manor/', '/builders/in/liberty-hill/', '/builders/in/elgin/', '/builders/in/kyle/', '/builders/in/dripping-springs/', '/builders/in/san-marcos/', '/builders/in/austin/',
 ];
 
 function pull() {

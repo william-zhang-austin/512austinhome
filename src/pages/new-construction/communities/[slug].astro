@@ -347,7 +347,7 @@ const videoLdString = videoSchema ? JSON.stringify(videoSchema) : null;
 		<!-- Register callout -->
 		<div class="bg-accent-light rounded-2xl p-6 sm:p-8 mb-10 border-l-4 border-accent">
 			<h3 class="font-display text-xl font-bold text-primary mb-3">Book a Tour of {c.name} (or a Quick Call First)</h3>
-			<p class="text-text-muted text-sm leading-relaxed mb-4">Builder representation only works if your agent is registered on your first visit. If you walk into the {c.builder} sales office alone, you may lose the ability to bring in a buyer's agent at this community. Book a 15-minute call with me first — I'll register you, walk you through current incentives, and we can schedule the tour together.</p>
+			<p class="text-text-muted text-sm leading-relaxed mb-4">Builder representation only works if your agent is registered on your first visit. If you walk into {builderCount > 1 || /various/i.test(c.builder) ? 'a builder\'s sales office here' : `the ${c.builder} sales office`} alone, you may lose the ability to bring in a buyer's agent at this community. Book a 15-minute call with me first. I'll register you, walk you through current incentives, and we can schedule the tour together.</p>
 			<div class="flex flex-col sm:flex-row gap-3">
 				<a href="#schedule" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-accent rounded-lg hover:bg-accent-hover transition-all no-underline">
 					Schedule a Tour or Call
@@ -467,6 +467,6 @@ const videoLdString = videoSchema ? JSON.stringify(videoSchema) : null;
 			</div>
 		</section>
 
-		<p class="text-xs text-text-muted text-center mt-10">Community data last updated {c.updatedDate}; builder offers verified {offersAsOfLabel}. Prices, floor plans, and incentives change frequently — confirm current numbers before making decisions. Photos are property of {c.builder}.</p>
+		<p class="text-xs text-text-muted text-center mt-10">Community data last updated {c.updatedDate}; builder offers verified {offersAsOfLabel}. Prices, floor plans, and incentives change frequently, so confirm current numbers before making decisions. Photos are property of {builderCount > 1 || /various/i.test(c.builder) ? 'the builders' : c.builder}.</p>
 	</article>
 </BaseLayout>

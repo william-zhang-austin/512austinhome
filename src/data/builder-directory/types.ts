@@ -52,6 +52,8 @@ export interface PlanExample {
 	baths?: string;
 	/** Page the plan was read on, when different from the relationship's evidence page. */
 	source?: string;
+	/** Something else the plan card prints that can differ between communities ("3 garages"). Used in city editorial only. */
+	detail?: string;
 }
 
 export interface BuilderCommunity {
@@ -92,6 +94,8 @@ export interface BuilderCommunity {
 	/** HOA dues and total tax rate, only when the builder prints them on its own page. */
 	hoa?: string | null;
 	taxRate?: string | null;
+	/** A full sentence on a fee or tax statement the builder prints that is not a rate (a special assessment, "No PID or MUD"). City editorial only. */
+	feeNote?: string;
 
 	plans?: PlanExample[];
 }

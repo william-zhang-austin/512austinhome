@@ -59,12 +59,12 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Pflugerville ISD'],
 		nearbyEmployers: ['Samsung', 'Tesla', 'Dell', 'Apple', 'Amazon'],
 		medianPriceRange: '$350K-$550K',
-		newConstructionPriceRange: '$290K-$750K',
+		newConstructionPriceRange: '$280K-$700K+',
 		commuteToDowntown: '20-30 minutes',
 		county: 'Travis County (with sections in Williamson County)',
 		location: 'North-central metro, on the Toll 130 and Toll 45 interchange',
-		contentUpdated: '2026-09-23',
-		shortAnswer: 'Pflugerville sits north-central in the Austin metro at the Toll 130 and Toll 45 interchange, which gives it the best combined access in the region to Samsung, Tesla and Dell. New construction generally runs from the high $290s to around $750,000 as of 2026, across communities like Lisso, Meadowlark Preserve, The Grove at Blackhawk and Kuempel Estates. Schools are Pflugerville ISD, and most new communities sit in a MUD that pushes the effective tax rate above 2.5 percent.',
+		contentUpdated: '2026-12-24',
+		shortAnswer: 'Pflugerville sits north-central in the Austin metro at the Toll 130 and Toll 45 interchange, which gives it the best combined access in the region to Samsung, Tesla and Dell. Builder-published starting prices run from the high $200s to the mid $600s, on builder pages checked December 24, 2026, across communities like Lisso, Meadowlark Preserve, The Grove at Blackhawk and Kuempel Farms. Schools are Pflugerville ISD, and most new communities sit in a MUD that pushes the effective tax rate above 2.5 percent.',
 		taxNotes: 'Most new-construction communities here sit in a Municipal Utility District, which adds roughly 0.5 to 1.0 percent on top of the county rate and can push the total above 3 percent in the newest sections. Some communities also carry a PID, which is disclosed separately and is sometimes presented as a flat monthly figure rather than a tax rate. A PID can lien and foreclose, so it is not an optional fee.',
 		commuteNotes: 'Downtown Austin is 20 to 30 minutes off-peak via Toll 130 and I-35, longer at rush hour. The more relevant commutes for most buyers here are the tech campuses: Samsung Parmer is roughly 15 to 20 minutes, Samsung Taylor 25 to 35 via Toll 130 north, Tesla Gigafactory 20 to 25 south on Toll 130, and Dell Round Rock about 15 minutes. The toll roads are what make this work, and they are a real recurring monthly cost.',
 		caseFor: [
@@ -94,11 +94,11 @@ export const CITIES: CityData[] = [
 		newConstructionFaqs: [
 			{
 				question: 'How much do new construction homes cost in Pflugerville, TX?',
-				answer: 'New construction in Pflugerville ranges from the high $290s for entry-level Lennar homes at Meadowlark Preserve to $750K+ for larger Chesmar homes at The Grove at Blackhawk. The sweet spot for most buyers is $375K-$550K, which gets you a 3-5 bedroom home with 1,700-2,600 sqft in communities like Lisso, Kuempel Estates, or Trails at Carmel.',
+				answer: 'On builder pages checked December 24, 2026, published starting prices in Pflugerville run from the high $200s (Empire Homes townhomes at Villas at Rowe and Brohn Homes at Edgebrooke) to the mid $600s on the largest lots at The Trails at Carmel and The Grove at Blackhawk. Lennar\'s Meadowlark Preserve starts at $293,249 and Taylor Morrison\'s Lisso at $377,990, before lot premiums and options. The sweet spot for most buyers is $375K-$550K, which gets you a 3-5 bedroom home with 1,700-2,600 sqft in communities like Lisso, Kuempel Estates, or Trails at Carmel.',
 			},
 			{
 				question: 'Which builders build new homes in Pflugerville?',
-				answer: 'Major builders active in Pflugerville include Taylor Morrison (Lisso), Chesmar Homes (The Grove at Blackhawk), Ashton Woods (Trails at Carmel), Lennar (Meadowlark Preserve), Meritage Homes (Lakeside Meadows), Pulte Homes (Kuempel Estates), KB Home (Village at Northtown), and GFO Homes (Enclave at Cele). Each targets a different price point and buyer profile.',
+				answer: 'On builder pages checked December 24, 2026, 15 builders show homes for sale in Pflugerville. They include Taylor Morrison (Lisso), Lennar (Meadowlark Preserve and Greenwood), Pulte Homes (Kuempel Farms and Kuempel Estates), Meritage Homes (Lakeside Meadows and Pfennig Place), Ashton Woods and Starlight Homes (The Trails at Carmel), Brohn Homes (Edgebrooke), DRB Homes (Preserve at Lakeside Meadows), and Chesmar Homes, Coventry Homes and GFO Home (The Grove at Blackhawk). Each targets a different price point and buyer profile.',
 			},
 			{
 				question: 'Is Pflugerville ISD a good school district?',
@@ -213,12 +213,12 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Round Rock ISD'],
 		nearbyEmployers: ['Dell', 'Apple', 'Samsung', 'Emerson'],
 		medianPriceRange: '$375K-$600K',
-		newConstructionPriceRange: '$310K-$620K',
+		newConstructionPriceRange: '$290K-$810K+',
 		commuteToDowntown: '25-35 minutes',
 		county: 'Williamson County',
 		location: 'North of Austin on I-35',
-		contentUpdated: '2026-09-23',
-		shortAnswer: 'Round Rock is one of the most established suburbs in the Austin metro, sitting directly north on I-35 with Dell\'s headquarters inside the city. It is zoned to Round Rock ISD, one of the largest and most consistently well-regarded districts in the region. New construction is limited compared to the outer suburbs because the city is substantially built out, running from around $310,000 for townhomes to about $620,000 for single-family, so most inventory here is resale.',
+		contentUpdated: '2026-12-24',
+		shortAnswer: 'Round Rock is one of the most established suburbs in the Austin metro, sitting directly north on I-35 with Dell\'s headquarters inside the city. It is zoned to Round Rock ISD, one of the largest and most consistently well-regarded districts in the region. New construction is limited compared to the outer suburbs because the city is substantially built out, with builder-published starting prices from $289,990 for townhomes to the $800s at Sauls Ranch on builder pages checked December 24, 2026, so most inventory here is resale.',
 		taxNotes: 'Because much of Round Rock is established rather than newly built, a larger share of homes sit outside a MUD than in the outer suburbs, and effective tax rates are often lower as a result. That is a genuine monthly advantage over a comparable new build further out. The newer communities on the edges do carry special districts, so verify by address rather than assuming the city rate applies.',
 		commuteNotes: 'Downtown Austin is 25 to 35 minutes on I-35, and the multi-year I-35 Capital Express reconstruction through central Austin affects this corridor directly. Dell headquarters is inside the city. Apple\'s Parmer Lane campus is 20 to 25 minutes via Parmer or Toll 45. SH-130 is the usual bypass when I-35 is bad, at a toll.',
 		caseFor: [
@@ -248,7 +248,7 @@ export const CITIES: CityData[] = [
 		newConstructionFaqs: [
 			{
 				question: 'How much do new construction homes cost in Round Rock, TX?',
-				answer: 'New construction in Round Rock ranges from $310K for Meritage townhomes at Homestead Village to $620K for single-family homes at Saul\'s Ranch by MileStone and Coventry. Round Rock has less new construction inventory than Leander or Pflugerville because much of the city is already built out, which makes the available communities more competitive.',
+				answer: 'On builder pages checked December 24, 2026, published starting prices in Round Rock run from $289,990 for D.R. Horton townhomes at Avery Centre to $811,990 at Coventry Homes\' Sauls Ranch. Most listings under $400,000 are townhomes. Round Rock has less new construction inventory than Leander or Pflugerville because much of the city is already built out, which makes the available communities more competitive.',
 			},
 			{
 				question: 'Is Round Rock ISD a good school district?',
@@ -343,12 +343,12 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Hutto ISD'],
 		nearbyEmployers: ['Samsung Taylor', 'Tesla', 'Dell', 'Amazon'],
 		medianPriceRange: '$300K-$400K',
-		newConstructionPriceRange: '$300K-$370K',
+		newConstructionPriceRange: '$215K-$590K+',
 		commuteToDowntown: '35-45 minutes',
 		county: 'Williamson County',
 		location: 'Northeast metro, on Toll 130',
-		contentUpdated: '2026-09-23',
-		shortAnswer: 'Hutto is the entry point of the Austin metro for new-construction pricing, sitting northeast on Toll 130 in Williamson County. Entry-level homes start in the $300s with a two-car garage, a combination that does not exist closer in. It is zoned to Hutto ISD, and the city is growing faster than its retail and services base. Samsung Taylor and Tesla Gigafactory are both reachable, which is what makes the commute viable for tech workers trading drive time for price.',
+		contentUpdated: '2026-12-24',
+		shortAnswer: 'Hutto is the entry point of the Austin metro for new-construction pricing, sitting northeast on Toll 130 in Williamson County. Builder-published starting prices run from the $210s to the $590s on builder pages checked December 24, 2026, and many detached homes start under $300,000, a combination that is hard to find closer in. It is zoned to Hutto ISD, and the city is growing faster than its retail and services base. Samsung Taylor and Tesla Gigafactory are both reachable, which is what makes the commute viable for tech workers trading drive time for price.',
 		taxNotes: 'Most new communities in Hutto carry a MUD, and because the districts are young the rates are at the high end of their life cycle. It is common for a Hutto home to carry a higher effective rate than a more expensive home in a mature Pflugerville neighborhood, which narrows the monthly gap between the two considerably. Run the effective rate before treating the price difference as savings.',
 		commuteNotes: 'Downtown Austin is 30 to 45 minutes via Toll 130 and I-35 and is not a comfortable daily drive. Samsung Taylor is the closest major employer at roughly 15 to 20 minutes. Tesla Gigafactory is 30 to 40 minutes south on Toll 130, and Dell Round Rock about 20 to 25 minutes. The gap between off-peak and rush-hour times here is larger than buyers who tour on a Saturday expect.',
 		caseFor: [
@@ -378,7 +378,7 @@ export const CITIES: CityData[] = [
 		newConstructionFaqs: [
 			{
 				question: 'How much do new construction homes cost in Hutto, TX?',
-				answer: 'Hutto is the most affordable new construction market in the Austin metro. Entry-level homes start around $300K for a 3-bedroom, 2-car garage home. Move-up options reach $370K for 4-bedroom layouts around 2,200 sqft. Multiple builders compete in Hutto, which keeps pricing aggressive.',
+				answer: 'Hutto is the most affordable new construction market in the Austin metro. On builder pages checked December 24, 2026, published starting prices run from $215,249 at Lennar\'s Firefly Pointe to $594,963 for Westin Homes at Flora, and six listings print a starting price under $300,000. Multiple builders compete in Hutto, which keeps pricing aggressive.',
 			},
 			{
 				question: 'Is Hutto a good investment for real estate?',
@@ -408,12 +408,12 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Austin ISD', 'Del Valle ISD'],
 		nearbyEmployers: ['Apple', 'Google', 'Meta', 'Tesla', 'Oracle', 'Samsung'],
 		medianPriceRange: '$400K-$800K',
-		newConstructionPriceRange: '$320K-$600K',
+		newConstructionPriceRange: '$270K-$1M+',
 		commuteToDowntown: '15-35 minutes',
 		county: 'Travis County',
 		location: 'The city itself',
-		contentUpdated: '2026-09-23',
-		shortAnswer: 'New construction inside Austin city limits is limited compared to the suburbs, because there is little undeveloped land left and infill is expensive. The exceptions are the east-side master plans, most notably Whisper Valley, which is notable for a community-wide geothermal HVAC system, and Sonoma Heights near the Round Rock border. These offer an Austin address at closer to suburban pricing. Everything else new inside the city tends to be infill, townhomes or condos at a substantial premium.',
+		contentUpdated: '2026-12-24',
+		shortAnswer: 'New construction inside Austin city limits is limited compared to the suburbs, because there is little undeveloped land left and infill is expensive. The exceptions are the master plans on the east and south sides, most notably Easton Park, Goodnight Ranch and Whisper Valley, which is notable for a community-wide geothermal HVAC system. These offer an Austin address at closer to suburban pricing. Everything else new inside the city tends to be infill, townhomes or condos at a substantial premium.',
 		taxNotes: 'Austin ISD and City of Austin rates apply inside the city, and the east-side master-planned communities carry their own special districts on top. Whisper Valley in particular sits in a MUD. An Austin address does not mean a lower tax rate than a suburb, and the combination of city rate plus MUD can be higher than a Williamson County suburb.',
 		commuteNotes: 'Fifteen to 35 minutes to downtown depending on which part of the city you are in, which is the main advantage over every suburb. The east-side communities where new construction actually exists are further out than the address suggests, and the practical commute from Whisper Valley or the far east side is closer to a suburban drive than a city one.',
 		caseFor: [
@@ -469,12 +469,12 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Dripping Springs ISD'],
 		nearbyEmployers: ['Apple (20 min)', 'Dell (30 min)', 'Downtown Austin (30-40 min)'],
 		medianPriceRange: '$600K-$1.2M',
-		newConstructionPriceRange: '$650K-$1.2M+',
+		newConstructionPriceRange: '$320K-$1M+',
 		commuteToDowntown: '30-40 minutes',
 		county: 'Hays County',
 		location: 'West of Austin in the Hill Country, on US-290',
-		contentUpdated: '2026-09-23',
-		shortAnswer: 'Dripping Springs is the Hill Country luxury market west of Austin, in Hays County on US-290. New construction runs from roughly $650,000 to over $1.2 million, well above the northern suburbs, and the flagship community is Headwaters. Dripping Springs ISD is among the top-performing districts in the metro. The trade is genuine Hill Country land, views and a rural lifestyle against a long commute, higher insurance, and water considerations that do not exist on the east side.',
+		contentUpdated: '2026-12-24',
+		shortAnswer: 'Dripping Springs is the Hill Country luxury market west of Austin, in Hays County on US-290. Builder-published starting prices run from $319,990 to over $1 million on builder pages checked December 24, 2026, and the flagship community is Headwaters. Dripping Springs ISD is among the top-performing districts in the metro. The trade is genuine Hill Country land, views and a rural lifestyle against a long commute, higher insurance, and water considerations that do not exist on the east side.',
 		taxNotes: 'Dripping Springs ISD carries its own rate and the newer master-planned communities add a MUD or PID. Insurance is the larger variable out here: wildfire exposure prices differently in the Hill Country than in the flat north metro, and buyers arriving from the suburbs are routinely surprised by the quote. Price insurance before setting your budget ceiling, not after.',
 		commuteNotes: 'Downtown Austin is 30 to 40 minutes off-peak on US-290 and considerably longer at rush hour, because 290 through Oak Hill is a known bottleneck. There is no toll alternative from this direction, which makes this commute less flexible than the north-metro toll corridors. Most buyers here either work from home, work in southwest Austin, or have accepted the drive deliberately.',
 		caseFor: [
@@ -499,12 +499,12 @@ export const CITIES: CityData[] = [
 			'Check the wildfire risk rating and what defensible-space requirements apply, both for insurance and for the HOA.',
 			'On larger lots, confirm the deed restrictions on outbuildings, livestock and short-term rental before assuming rural land means rural freedom.',
 		],
-		description: 'Dripping Springs is Austin\'s Hill Country luxury market. Dripping Springs ISD is among the top-performing districts in the metro, and the community offers a rural lifestyle with wineries, breweries, and genuine Hill Country views. Headwaters by Toll Brothers is the flagship new construction community.',
+		description: 'Dripping Springs is Austin\'s Hill Country luxury market. Dripping Springs ISD is among the top-performing districts in the metro, and the community offers a rural lifestyle with wineries, breweries, and genuine Hill Country views. Headwaters is the flagship new construction community, where David Weekley Homes is the builder selling on builder pages checked December 24, 2026.',
 		sellDescription: 'Dripping Springs commands premium pricing because of Dripping Springs ISD, Hill Country views, and a lifestyle that cannot be replicated in the flat suburban subdivisions. Buyers here are typically move-up families, remote workers, and executives willing to pay for quality of life.',
 		newConstructionFaqs: [
 			{
 				question: 'How much do new construction homes cost in Dripping Springs, TX?',
-				answer: 'Dripping Springs new construction starts around $650K at Headwaters by Toll Brothers and ranges to $1.2M+ for estate-level builds. This is the luxury tier of the Austin new construction market. Toll Brothers\' design center and lot premiums can add $100K-$300K to base prices, so budget accordingly.',
+				answer: 'On builder pages checked December 24, 2026, published starting prices in Dripping Springs run from $319,990 for Taylor Morrison at Village Grove and $329,990 for M/I Homes at Heritage to $800,000 and up for Drees Custom Homes at Ranch at Caliterra. At Headwaters, David Weekley Homes starts from the $620s, and Toll Brothers\' Headwaters page says sold out. Lot premiums and design selections come on top of a starting price, so budget for them.',
 			},
 			{
 				question: 'Is Dripping Springs ISD worth the premium?',
@@ -530,12 +530,12 @@ export const CITIES: CityData[] = [
 		schoolDistricts: ['Manor ISD'],
 		nearbyEmployers: ['Tesla Gigafactory (15 min)', 'Samsung (20 min)', 'Dell (30 min)', 'Amazon (20 min)', 'Apple (35 min)'],
 		medianPriceRange: '$300K-$450K',
-		newConstructionPriceRange: '$260K-$600K',
+		newConstructionPriceRange: '$255K-$630K+',
 		commuteToDowntown: '25-45 minutes',
 		county: 'Travis County',
 		location: 'East of Austin on US-290',
-		contentUpdated: '2026-09-23',
-		shortAnswer: 'Manor is the most active new-construction market in Travis County and among the most affordable in the metro, sitting directly east of Austin on US-290. Five master-planned communities, including Carillon, Lagos, ShadowGlen, Whisper Valley and Mustang Valley, offer new homes from the $260s to around $600,000 with several builders competing at each price point. Tesla Gigafactory is about 15 minutes and Samsung roughly 20. Schools are Manor ISD, and the newest communities carry the heaviest special-district load in the metro.',
+		contentUpdated: '2026-12-24',
+		shortAnswer: 'Manor is the most active new-construction market in Travis County and among the most affordable in the metro, sitting directly east of Austin on US-290. Five master-planned communities, including Carillon, Lagos, ShadowGlen, Whisper Valley and Mustang Valley, offer new homes with builder-published starting prices from $255,990 to the $630s, on builder pages checked December 24, 2026, with several builders competing at each price point. Tesla Gigafactory is about 15 minutes and Samsung roughly 20. Schools are Manor ISD, and the newest communities carry the heaviest special-district load in the metro.',
 		taxNotes: 'This is where the gap between purchase price and effective monthly cost is widest in the Austin metro. The newest Manor communities carry MUD and in some cases PID assessments at the high end of their life cycle, and a Manor home that looks $50,000 cheaper than a Pflugerville equivalent can close most of that gap once the special district is in the escrow payment. Run the effective rate for the specific phase before treating the price as savings.',
 		commuteNotes: 'Downtown Austin is 25 to 45 minutes via US-290 depending on the hour, and the spread between those two numbers is large. Tesla Gigafactory is roughly 15 minutes, which is the best in the metro. Samsung is about 20 minutes. This is a genuinely good location for the eastern employers and a mediocre one for anything northwest.',
 		caseFor: [
@@ -565,11 +565,11 @@ export const CITIES: CityData[] = [
 		newConstructionFaqs: [
 			{
 				question: 'How much do new construction homes cost in Manor, TX?',
-				answer: 'Manor is one of the most affordable new construction markets in the Austin metro. Entry-level homes start around $260K-$300K from builders like KB Home and Terrata. Mid-range runs $350K-$500K at Carillon, Lagos, and ShadowGlen. The average new construction price is $353K-$374K, which is 15-25% below comparable suburbs like Pflugerville and Round Rock.',
+				answer: 'Manor is one of the most affordable new construction markets in the Austin metro. On builder pages checked December 24, 2026, published starting prices run from $255,990 for D.R. Horton townhomes at Palomino to $632,990 for Westin Homes at Newhaven. D.R. Horton and DRB Homes both start under $300,000 at Carillon, and KB Home starts at $302,995 at Mustang Valley. The average new construction price is $353K-$374K, which is 15-25% below comparable suburbs like Pflugerville and Round Rock.',
 			},
 			{
 				question: 'Which builders are building new homes in Manor?',
-				answer: 'Manor has one of the deepest builder pools in the Austin metro. Major national builders include D.R. Horton, KB Home, Pulte Homes, M/I Homes, Meritage Homes, Tri Pointe, Ashton Woods, and Richmond American. Regional builders include Chesmar Homes, DRB Homes, Terrata Homes, GFO Home, and Pacesetter. Most are concentrated across five master-planned communities: Carillon, Lagos, ShadowGlen, Mustang Valley, and Whisper Valley.',
+				answer: 'Manor has one of the deepest builder pools in the Austin metro. On builder pages checked December 24, 2026, 15 builders show homes for sale with a Manor address: D.R. Horton, KB Home, Pulte Homes, M/I Homes, Meritage Homes, Tri Pointe Homes, Ashton Woods, Starlight Homes, Chesmar Homes, DRB Homes, Westin Homes, Brohn Homes, GFO Home, Pacesetter Homes and MileStone Community Builders. Most are concentrated across five master-planned communities: Carillon, Lagos, ShadowGlen, Mustang Valley, and Whisper Valley.',
 			},
 			{
 				question: 'Is Manor ISD a good school district?',
